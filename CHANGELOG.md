@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.2 (2026-11-29)
+
+* でござる: note now says ござる is the **polite (keigo)** counterpart of ある (was "honorific"). Added the article's keigo definition as evidence; the article's verb table lists ござる with the irregular keigo verbs.
+* 忍び: new example where 忍び means a ninja (忍びの者が城に入った。, original); the old one used the different verb 忍び込む.
+* おふだ: example now writes おふだ in kana, since お札 is usually read おさつ (banknote).
+* 弓: removed JMdict's "(ゆ is usu. a prefix)" from the displayed meaning. It refers to a reading the card doesn't show. New per-card `hide_info` option.
+* 何奴: added "Also read どいつ (doitsu) in modern speech." New per-card `also_read` option; the validator checks the reading is a valid reading of the same headword in the cited JMdict entry (どいつ: JMdict 1189210).
+* Romanization made consistent. Style: modified Hepburn (n before b/p/m, macrons on long vowels), except words established in English (shogun, daimyo, Kyoto, Tokyo). Changes: Kammu → Kanmu (Heian card), Kampaku → Kanpaku (関白, 摂政, 太閤 cards), shōgun → shogun (Kamakura card), ronin → rōnin and yokai → yōkai in example translations. Evidence quotes are verbatim from Wikipedia and keep its spelling. Tatoeba translations are left as published.
+
 ## 1.1.1 (2026-11-29)
 
 * **Per-kanji furigana** from [JmdictFurigana](https://github.com/Doublevil/JmdictFurigana) (release 2.3.1+2026-11-25, same licence as JMdict, CC BY-SA; attribution added to README and LICENSE), e.g. 昭[しょう]和[わ]時[じ]代[だい]. 170 of 186 cards use the dataset. Jukujikun words such as 花魁, 太刀 and 巫女 correctly keep one ruby over the whole word. Five words not in the dataset with this reading fall back to whole-word ruby: 陰陽師, 陰陽道, 奈良時代, 安土桃山時代, 曲者. All ruby is now centred (`ruby-align: center`, no letter-spacing) instead of stretched across the word.

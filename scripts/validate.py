@@ -85,6 +85,13 @@ def validate(cards=None, verbose=True) -> list[str]:
                 if s["stagr"] and c["reading"] not in s["stagr"]:
                     errs.append(f"{where}: sense {n} is restricted to readings {s['stagr']}")
 
+        for a in c.get("also_read") or []:
+            ae = jd["entries"].get(a.get("jmdict"))
+            if ae is None or not jmdict.reading_valid(ae, c.get("word"), a.get("reading")):
+                errs.append(f"{where}: also_read {a.get('reading')} is not a valid reading of {c.get('word')} in JMdict {a.get('jmdict')}")
+            if not a.get("romaji") or not a.get("label"):
+                errs.append(f"{where}: also_read needs romaji and label")
+
         # --- era cards ------------------------------------------------------
         if c.get("category") == "eras":
             if not c.get("dates"):

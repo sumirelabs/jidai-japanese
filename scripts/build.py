@@ -15,11 +15,11 @@ from pathlib import Path
 
 import genanki
 
-from common import (CATEGORIES, ERAS, ROOT, esc, furigana, jmdict, load_cards,
+from common import (CATEGORIES, ERAS, ROOT, also_read_html, esc, furigana, jmdict, load_cards,
                     meaning_html, meaning_plain, wiki_record)
 from validate import validate
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 DECK_NAME = "Jidai Japanese: Historical & Samurai Vocabulary"
 DECK_ID = 1912874230          # never change: keeps the deck identity for updates
 MODEL_ID = 1912874231         # never change: keeps the note type identity
@@ -89,7 +89,8 @@ def fields_for(card: dict, jd: dict) -> list[str]:
     return [
         esc(card["word"]),
         esc(furigana(card["word"], card["reading"])),
-        meaning_html(entry, card["senses"], strip_dates=card["category"] == "eras"),
+        meaning_html(entry, card["senses"], strip_dates=card["category"] == "eras",
+                     hide_info=card.get("hide_info", False)) + also_read_html(card),
         CATEGORIES[card["category"]][0],
         esc(", ".join(ERAS[e][0] for e in card.get("eras", []) or [])),
         history_html(card, jd),
@@ -164,8 +165,12 @@ def build_review(cards, jd) -> Path:
             exsrc = (f"Tatoeba #{ex['tatoeba'][0]} / #{ex['tatoeba'][1]}" if "tatoeba" in ex else "original")
             lines += [
                 f"### {n}. {c['word']} ({c['reading']})", "",
-                f"* **Meaning (JMdict {c['jmdict']}, sense {', '.join(map(str, c['senses']))}):** {md(meaning_plain(entry, c['senses'], c['category'] == 'eras'))}",
+                f"* **Meaning (JMdict {c['jmdict']}, sense {', '.join(map(str, c['senses']))}):** {md(meaning_plain(entry, c['senses'], c['category'] == 'eras', c.get('hide_info', False)))}",
             ]
+            for a in c.get("also_read") or []:
+                lines.append(f"* **Also read:** {a['reading']} ({a['romaji']}) {a['label']} (JMdict {a['jmdict']})")
+            if c.get("hide_info"):
+                lines.append("* JMdict sense notes hidden on this card (`hide_info`)")
             if c.get("eras"):
                 lines.append(f"* **Era:** {', '.join(ERAS[e][0] for e in c['eras'])}")
             if k == "eras":

@@ -15,6 +15,13 @@
 #   example          {tatoeba: [jpn_id, eng_id], jp, en}  or  {original: true, jp, en}
 #                    `form` = the inflected form that appears in the sentence, if needed
 #   era cards also have: dates, key_terms [{word, reading, jmdict, gloss}]
+#   also_read        optional [{reading, romaji, jmdict, label}] alternative reading,
+#                    validated as a reading of the same headword in that JMdict entry
+#   hide_info        optional true: hide JMdict sense notes (s_inf) that don't apply
+#                    to the reading shown on the card
+#   Romanization: modified Hepburn (n before b/p/m, macrons on long vowels), except
+#   words established in English: shogun, daimyo, Kyoto, Tokyo. Evidence quotes
+#   are verbatim from the source and keep its spelling.
 
 # ---------------------------------------------------------------------------
 # 1. ARCHAIC SPEECH & PRONOUNS
@@ -346,7 +353,7 @@
   example:
     original: true
     jp: 彼は主君を失って浪人になった。
-    en: He lost his lord and became a ronin.
+    en: He lost his lord and became a rōnin.
 
 - word: 忍者
   reading: にんじゃ
@@ -375,9 +382,9 @@
     - Ninja is the on'yomi (Early Middle Chinese–influenced) reading of the two kanji "忍者".
   source: https://en.wikipedia.org/wiki/Ninja
   example:
-    tatoeba: [224131, 61467]
-    jp: こっそり家に忍び込む。
-    en: I steal into the house.
+    original: true
+    jp: 忍びの者が城に入った。
+    en: A ninja got into the castle.
 
 - word: くノ一
   reading: くのいち
@@ -464,7 +471,7 @@
   jmdict: 1216030
   senses: [1]
   category: people
-  note: In theory the Emperor's chief advisor, in practice a regent assisting an adult emperor. Toyotomi Hideyoshi was the first Kampaku who was not a noble by birth.
+  note: In theory the Emperor's chief advisor, in practice a regent assisting an adult emperor. Toyotomi Hideyoshi was the first Kanpaku who was not a noble by birth.
   evidence:
     - The Kampaku (関白) was theoretically a sort of chief advisor for the Emperor, but was in practice the title of both first secretary and regent who assisted an adult emperor.
     - Toyotomi Hideyoshi was the first person in history to become a Kampaku who was not a noble by birth
@@ -472,7 +479,7 @@
   example:
     original: true
     jp: 秀吉は関白になった。
-    en: Hideyoshi became kampaku.
+    en: Hideyoshi became kanpaku.
 
 - word: 花魁
   reading: おいらん
@@ -1161,6 +1168,7 @@
   reading: ゆみ
   jmdict: 1228490
   senses: [1]
+  hide_info: true
   category: combat
   note: An important samurai weapon, most famously an asymmetrical longbow more than 2 m long. It is shot with Japanese arrows called ya (矢).
   evidence:
@@ -1559,9 +1567,8 @@
   source: https://en.wikipedia.org/wiki/Ofuda
   example:
     original: true
-    jp: 玄関にお札を貼った。
+    jp: 玄関におふだを貼った。
     en: I put a talisman up by the front door.
-    form: お札
 
 - word: 陰陽師
   reading: おんみょうじ
@@ -1612,7 +1619,7 @@
   example:
     original: true
     jp: 結界を張って妖怪を防いだ。
-    en: They put up a barrier to keep the yokai out.
+    en: They put up a barrier to keep the yōkai out.
     form: 結界
 
 - word: 呪い
@@ -1937,7 +1944,7 @@
   category: eras
   eras: [heian]
   dates: 794 – 1185
-  note: It began when Emperor Kammu moved the capital to Heian-kyō (modern Kyoto); heian means "peace". The syllabaries katakana and hiragana emerged in this era.
+  note: It began when Emperor Kanmu moved the capital to Heian-kyō (modern Kyoto); heian means "peace". The syllabaries katakana and hiragana emerged in this era.
   evidence:
     - running from 794 to 1185
     - moved the capital of Japan to Heian-kyō (modern Kyoto). Heian (平安) means 'peace' in Japanese.
@@ -1958,7 +1965,7 @@
   category: eras
   eras: [kamakura]
   dates: 1185 – 1333 (the start year is debated)
-  note: The era of the Kamakura shogunate, founded by the first shōgun Minamoto no Yoritomo after the Genpei War. It is known for the emergence of the samurai and of feudalism in Japan.
+  note: The era of the Kamakura shogunate, founded by the first shogun Minamoto no Yoritomo after the Genpei War. It is known for the emergence of the samurai and of feudalism in Japan.
   evidence:
     - 1185–1333
     - marks the governance by the Kamakura shogunate, officially established in 1192 in Kamakura by the first shōgun Minamoto no Yoritomo after the conclusion of the Genpei War
@@ -2218,8 +2225,9 @@
   jmdict: 2082460
   senses: [1]
   category: speech
-  note: ござる (gozaru) is the honorific counterpart of ある, "to be". It survives today in でございます (de gozaimasu), the very polite formal way to say "is".
+  note: ござる (gozaru) is the polite (keigo) counterpart of ある, "to be". It survives today in でございます (de gozaimasu), the very polite formal way to say "is".
   evidence:
+    - The Japanese language has a system of honorific speech, referred to as keigo
     - "be (inanimate)1 | ある (aru) | あります (arimasu) | | ござる (gozaru)"
     - "very polite formal | これは本だ kore wa hon da."
     - これは本でございます kore wa hon de gozaimasu.
@@ -2396,7 +2404,7 @@
   jmdict: 1385730
   senses: [1]
   category: people
-  note: A regent who acted for a child emperor before he came of age, or for an empress regnant. Together with the Kampaku, the two titles were called sekkan.
+  note: A regent who acted for a child emperor before he came of age, or for an empress regnant. Together with the Kanpaku, the two titles were called sekkan.
   evidence:
     - the Sesshō (摂政) was a regent who was named to act on behalf of either a child emperor before his coming of age, or an empress regnant
     - The two titles were collectively known as sekkan (摂関)
@@ -2412,7 +2420,7 @@
   senses: [1]
   category: people
   eras: [azuchi_momoyama]
-  note: The title of a retired Kampaku. It came to commonly refer to Toyotomi Hideyoshi.
+  note: The title of a retired Kanpaku. It came to commonly refer to Toyotomi Hideyoshi.
   evidence:
     - A retired Kampaku was called Taikō (太閤), which came to commonly refer to Toyotomi Hideyoshi.
   source: https://en.wikipedia.org/wiki/Sesshō_and_Kampaku
@@ -2577,6 +2585,8 @@
   reading: なにやつ
   jmdict: 2854715
   senses: [1]
+  also_read:
+    - {reading: どいつ, romaji: doitsu, jmdict: 1189210, label: in modern speech}
   category: speech
   example:
     original: true
@@ -2691,7 +2701,7 @@
   example:
     original: true
     jp: その浪人は商人の用心棒になった。
-    en: The ronin became the merchant's bodyguard.
+    en: The rōnin became the merchant's bodyguard.
 
 - word: 隠密
   reading: おんみつ

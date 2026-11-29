@@ -81,7 +81,7 @@ def wiki_record(url: str) -> dict | None:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def meaning_html(entry: dict, senses: list[int], strip_dates: bool = False) -> str:
+def meaning_html(entry: dict, senses: list[int], strip_dates: bool = False, hide_info: bool = False) -> str:
     """Meaning text built *only* from JMdict glosses of the chosen senses."""
     parts = []
     for n in senses:
@@ -91,7 +91,7 @@ def meaning_html(entry: dict, senses: list[int], strip_dates: bool = False) -> s
             glosses = [re.sub(r"\s*\([^)]*\d[^)]*\)", "", g) for g in glosses]
         gloss = "; ".join(dedupe_glosses(glosses))
         labels = [TAG_LABELS[t] for t in s["misc"] if t in TAG_LABELS]
-        info = "; ".join(s["info"])
+        info = "" if hide_info else "; ".join(s["info"])
         html = _esc(gloss)
         if labels:
             html += f' <span class="tags">{_esc(", ".join(labels))}</span>'
@@ -123,8 +123,17 @@ def dedupe_glosses(glosses: list[str]) -> list[str]:
     return out
 
 
-def meaning_plain(entry: dict, senses: list[int], strip_dates: bool = False) -> str:
-    return re.sub(r"<[^>]+>", " ", meaning_html(entry, senses, strip_dates)).replace("  ", " ").strip()
+def meaning_plain(entry: dict, senses: list[int], strip_dates: bool = False, hide_info: bool = False) -> str:
+    return re.sub(r"<[^>]+>", " ", meaning_html(entry, senses, strip_dates, hide_info)).replace("  ", " ").strip()
+
+
+def also_read_html(card: dict) -> str:
+    """Optional alternative readings (each validated against its JMdict entry)."""
+    out = []
+    for a in card.get("also_read") or []:
+        out.append(f'<div class="alsoread">Also read <span lang="ja">{_esc(a["reading"])}</span>'
+                   f' ({_esc(a["romaji"])}) {_esc(a["label"])}.</div>')
+    return "".join(out)
 
 
 FURIGANA_JSON = ROOT / "cache" / "jmdictfurigana" / "JmdictFurigana.json"
