@@ -1,0 +1,2510 @@
+# Jidai Japanese - source of truth for every card.
+#
+# Field reference (see CONTRIBUTING section in README.md):
+#   word / reading   headword + kana reading; must be a valid pair in the JMdict entry
+#   jmdict / senses  JMdict sequence number and 1-based sense numbers. The card's
+#                    Meaning is generated from these JMdict glosses - never typed by hand.
+#   category         speech | people | society | combat | supernatural | eras
+#   eras             optional list of era keys (see scripts/common.py ERAS)
+#   note             1-2 plain sentences, supported by `source`
+#   evidence         verbatim quote(s) from the source article that support the note
+#                    (validate.py checks they really appear in the article text)
+#   source           canonical English Wikipedia article URL
+#   anime            optional one-line "In anime:" usage note (usage, not history)
+#   anime_source / anime_evidence   optional source + quotes for the anime note
+#   example          {tatoeba: [jpn_id, eng_id], jp, en}  or  {original: true, jp, en}
+#                    `form` = the inflected form that appears in the sentence, if needed
+#   era cards also have: dates, key_terms [{word, reading, jmdict, gloss}]
+
+# ---------------------------------------------------------------------------
+# 1. ARCHAIC SPEECH & PRONOUNS
+# ---------------------------------------------------------------------------
+
+- word: 拙者
+  reading: せっしゃ
+  jmdict: 1385290
+  senses: [1]
+  category: speech
+  note: A first-person pronoun ("I") used by samurai in the feudal ages. It comes from a Sino-Japanese word meaning "one who is clumsy", a humble way to refer to oneself.
+  evidence:
+    - Used by samurai during the feudal ages
+    - From a Sino-Japanese word meaning "one who is clumsy".
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  anime: Also given to ninja characters, a habit of fictionalised portrayals rather than history.
+  anime_source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  anime_evidence:
+    - (and often also by ninja in fictionalised portrayals)
+  example:
+    original: true
+    jp: 拙者は旅の者でござる。
+    en: I am a traveler.
+
+- word: 某
+  reading: それがし
+  jmdict: 1519690
+  senses: [2]
+  category: speech
+  note: Literally "so-and-so", a nameless expression, used by men as a first-person pronoun much like 拙者 (sessha).
+  evidence:
+    - "| それがし | 某 | I | | males | Literally \"So-and-so\", a nameless expression. Similar to sessha."
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  example:
+    original: true
+    jp: 某は山田と申す。
+    en: My name is Yamada.
+
+- word: 貴様
+  reading: きさま
+  jmdict: 1223620
+  senses: [1, 2]
+  category: speech
+  note: Historically a very formal "you", it developed an ironic sense and now expresses extreme hostility or outrage toward the listener.
+  evidence:
+    - Historically very formal, but has developed in an ironic sense to show the speaker's extreme hostility / outrage towards the addressee.
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  anime: The standard hostile "you" of villains and rivals.
+  example:
+    tatoeba: [13086507, 356200]
+    jp: 貴様は誰だ。
+    en: Who are you?
+
+- word: そなた
+  reading: そなた
+  jmdict: 2869001
+  senses: [2]
+  category: speech
+  note: Originally meant "that side; that way". It was a lightly respectful "you" in earlier eras, but now sounds pompous and old-fashioned, used toward an inferior.
+  evidence:
+    - Originally a mesial deictic pronoun meaning "that side; that way; that direction"; used as a lightly respectful second-person pronoun in previous eras, but now used when speaking to an inferior in a pompous and old-fashioned tone.
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  example:
+    tatoeba: [193798, 30965]
+    jp: もしもそなたの愛を失うならば、私は自分のもつ全てを失う。
+    en: And if I lose thy love, I lose my all.
+
+- word: お主
+  reading: おぬし
+  jmdict: 1852780
+  senses: [1]
+  category: speech
+  note: A "you" used by elders and samurai toward people of equal or lower rank. Literally it means "master".
+  evidence:
+    - Used by elders and samurai to talk to people of equal or lower rank. Literally means "master".
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  example:
+    original: true
+    jp: お主、なかなかやるな。
+    en: You're pretty good.
+
+- word: 儂
+  reading: わし
+  jmdict: 2015370
+  senses: [1]
+  category: speech
+  note: A first-person pronoun often used in western dialects, and in fiction to stereotypically mark a character as old.
+  evidence:
+    - Often used in western dialects and fictional settings to stereotypically represent characters of old age.
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  anime: The classic "I" of old masters and village elders, often paired with 〜じゃ.
+  anime_source: https://en.wikipedia.org/wiki/Yakuwarigo
+  anime_evidence:
+    - "sō ja, washi ga shitte oru: elder doctor"
+  example:
+    tatoeba: [10792677, 7931490]
+    jp: わしらは漁師だ。
+    en: We're fishers.
+
+- word: 余
+  reading: よ
+  jmdict: 1543840
+  senses: [3]
+  category: speech
+  note: An archaic first-person singular pronoun ("I") used by men.
+  evidence:
+    - "| 余, 予 | I | | males | Archaic first-person singular pronoun."
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  example:
+    original: true
+    jp: 余は満足じゃ。
+    en: I am satisfied.
+
+- word: わらわ
+  reading: わらわ
+  jmdict: 1347580
+  senses: [1]
+  category: speech
+  note: Literally "child"; a first-person pronoun mainly used by women in samurai families.
+  evidence:
+    - Literally "child". Mainly used by women in samurai families.
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  anime: Used today in fiction to mark archaic noble female characters, such as princesses.
+  anime_source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  anime_evidence:
+    - Today, it is used in fictional settings to represent archaic noble female characters.
+  example:
+    original: true
+    jp: わらわは姫じゃ。
+    en: I am a princess.
+
+- word: 麿
+  reading: まろ
+  jmdict: 1525740
+  senses: [1]
+  category: speech
+  note: A first-person pronoun used universally in ancient times.
+  evidence:
+    - Used as a universal first-person pronoun in ancient times.
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  anime: Used today in fiction for male court-noble characters.
+  anime_source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  anime_evidence:
+    - Today, it is used in fictional settings to represent Court noble male characters.
+  example:
+    original: true
+    jp: 麿は都から来たのじゃ。
+    en: I have come from the capital.
+
+- word: 朕
+  reading: ちん
+  jmdict: 1431650
+  senses: [1]
+  category: speech
+  note: A "we" used only by the Emperor, mostly before World War II.
+  evidence:
+    - Used only by the Emperor, mostly before World War II.
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  example:
+    original: true
+    jp: 朕は国家の平和を願う。
+    en: We wish for the peace of the nation.
+
+- word: 吾輩
+  reading: わがはい
+  jmdict: 1606640
+  senses: [1]
+  category: speech
+  note: Literally "my fellows; my class", but used by men as a somewhat pompous "I".
+  evidence:
+    - Literally "my fellows; my class; my cohort", but used in a somewhat pompous manner as a first-person singular pronoun.
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  example:
+    tatoeba: [7982379, 2068371]
+    jp: 吾輩は猫である。
+    en: I'm a cat.
+
+- word: 己
+  reading: おのれ
+  jmdict: 1266890
+  senses: [2, 3, 5]
+  category: speech
+  note: Literally "oneself". It is humble when used for "I", but as "you" it is as hostile as てめえ (temee).
+  evidence:
+    - The word onore, as well as the kanji used to transcribe it, literally means "oneself".
+    - It is humble when used as a first-person pronoun and hostile (on the level of てめえ (temee) or てまえ (temae)) when used as a second-person pronoun.
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  example:
+    original: true
+    jp: おのれ、許さんぞ！
+    en: Curse you, I won't forgive this!
+
+- word: 汝
+  reading: なんじ
+  jmdict: 2015140
+  senses: [1]
+  category: speech
+  note: An old "you", often translated as "thou". The most ancient texts spell it なむち (namuchi).
+  evidence:
+    - you, often translated as "thou"
+    - Spelled as なむち (namuchi) in the most ancient texts
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  example:
+    tatoeba: [123183, 280817]
+    jp: 汝自身を知れ。
+    en: Know thyself.
+
+- word: てめえ
+  reading: てめえ
+  jmdict: 2076920
+  senses: [1]
+  category: speech
+  note: A rougher reduction of てまえ (temae, "the one in front of my hand"), which was originally a humble "I". てめえ is used when the speaker is very angry.
+  evidence:
+    - Literal meaning "the one in front of my hand". Temē, a reduction of temae, is more rude. Used when the speaker is very angry. Originally used for a humble first person.
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  example:
+    original: true
+    jp: てめえ、何しに来た！
+    en: What are you doing here, you bastard!
+
+- word: 御免
+  reading: ごめん
+  jmdict: 1270670
+  senses: [1, 3]
+  category: speech
+  note: Besides "sorry", 御免 means official permission, as in kiri-sute gomen, literally "authorization to cut and leave", the samurai right to strike down a commoner who compromised their honour.
+  evidence:
+    - Kiri-sute gomen translates literally as "authorization to cut and leave [the body of the victim]".
+    - the right of samurai to strike and potentially kill with their sword anyone of a lower class who compromised their honour
+  source: https://en.wikipedia.org/wiki/Kiri-sute_gomen
+  example:
+    tatoeba: [408300, 38387]
+    jp: 御免なさい。
+    en: I'm sorry.
+
+# ---------------------------------------------------------------------------
+# 2. TITLES, RANKS & PEOPLE
+# ---------------------------------------------------------------------------
+
+- word: 将軍
+  reading: しょうぐん
+  jmdict: 1347680
+  senses: [1, 2]
+  category: people
+  note: Short for sei-i taishōgun, the title of Japan's military rulers for most of the period from 1185 to 1868. Shoguns were nominally appointed by the Emperor but were usually the country's de facto rulers.
+  evidence:
+    - officially sei-i taishōgun
+    - was the title of the military rulers of Japan during most of the period spanning from 1185 to 1868
+    - Nominally appointed by the Emperor, shoguns were usually the de facto rulers of the country
+  source: https://en.wikipedia.org/wiki/Shogun
+  example:
+    tatoeba: [147097, 267464]
+    jp: 将軍は私たちと握手をした。
+    en: The general shook hands with us.
+
+- word: 大名
+  reading: だいみょう
+  jmdict: 1415080
+  senses: [1]
+  category: people
+  note: Powerful feudal lords who ruled most of Japan from their hereditary lands, from the 15th century to the early Meiji period. They were subordinate to the shogun, and nominally to the emperor.
+  evidence:
+    - were powerful Japanese magnates, feudal lords who, from the 15th century to the early Meiji period in the middle 19th century, ruled most of Japan from their vast hereditary land holdings
+    - They were subordinate to the shogun and nominally to the emperor
+  source: https://en.wikipedia.org/wiki/Daimyo
+  example:
+    tatoeba: [76897, 326823]
+    jp: あの大名は十万石を領している。
+    en: That daimyo holds a fief yielding 100,000 koku of rice.
+
+- word: 家老
+  reading: かろう
+  jmdict: 1192570
+  senses: [1]
+  category: people
+  eras: [edo]
+  note: Literally "house elder", a high-ranking samurai official and advisor serving a daimyo. In the Edo period each daimyo had to keep one karō in Edo and another in his home domain.
+  evidence:
+    - Karō (家老, house elder) were high-ranking samurai officials and advisors in service to the daimyōs of feudal Japan.
+    - required each daimyō to place a karō in Edo and another in the home han (feudal domain)
+  source: https://en.wikipedia.org/wiki/Karō
+  example:
+    original: true
+    jp: 家老が殿に意見を申し上げた。
+    en: The chief retainer gave his opinion to the lord.
+
+- word: 侍
+  reading: さむらい
+  jmdict: 1314780
+  senses: [1]
+  category: people
+  note: Members of the professional warrior class of pre-industrial Japan, who served lords as retainers. The word is thought to come from saburau, "one who serves".
+  evidence:
+    - were members of the professional warrior class in pre-industrial Japan, who served as retainers to the lords
+    - The word "samurai" is thought to come from the word "saburau" and means "one who serves [their lord]"
+  source: https://en.wikipedia.org/wiki/Samurai
+  example:
+    tatoeba: [539950, 539952]
+    jp: 俺は侍の道で生きてる。
+    en: I live by the way of the samurai.
+
+- word: 武士
+  reading: ぶし
+  jmdict: 1583680
+  senses: [1]
+  category: people
+  note: The proper Japanese term for a professional warrior; a warrior family was called buke (武家). Swordsmanship, archery and horsemanship were their main martial skills.
+  evidence:
+    - The proper Japanese term for a professional warrior is "bushi" (武士) and the word "buke" (武家) meant "warrior family (or families)".
+    - Swordsmanship, archery, and horsemanship were the primary martial skills
+  source: https://en.wikipedia.org/wiki/Samurai
+  example:
+    tatoeba: [1018017, 1018019]
+    jp: 剣道は、武士の時代に遡る日本古来の武術です。
+    en: Kendo is an ancient Japanese martial art that dates back to the time of the samurai warriors.
+
+- word: 浪人
+  reading: ろうにん
+  jmdict: 1560780
+  senses: [1, 2]
+  category: people
+  note: A samurai with no lord or master, which could happen on the master's death or after losing his favour. In modern Japanese it also means a graduate who has not yet been admitted to university.
+  evidence:
+    - was a samurai who had no lord or master
+    - A samurai became a rōnin upon the death of his master, or after the loss of his master's favor or legal privilege.
+    - a secondary school graduate who has not yet been admitted to university
+  source: https://en.wikipedia.org/wiki/Rōnin
+  example:
+    original: true
+    jp: 彼は主君を失って浪人になった。
+    en: He lost his lord and became a ronin.
+
+- word: 忍者
+  reading: にんじゃ
+  jmdict: 1467470
+  senses: [1]
+  category: people
+  note: A spy and infiltrator in pre-modern Japan. Despite popular belief, there is little evidence that ninja were assassins.
+  evidence:
+    - was a spy and infiltrator in pre-modern Japan
+    - Despite popular belief, there is little evidence that ninja were assassins.
+  source: https://en.wikipedia.org/wiki/Ninja
+  anime: Ninja are usually shown as assassins with near-magical skills, which goes far beyond the historical record.
+  example:
+    tatoeba: [8828940, 2276568]
+    jp: 彼は忍者だよ。
+    en: He's a ninja.
+
+- word: 忍び
+  reading: しのび
+  jmdict: 1467400
+  senses: [1, 4]
+  category: people
+  note: Shinobi is the native kun'yomi reading, short for shinobi-no-mono (忍びの者); "ninja" is the Chinese-influenced on'yomi reading of 忍者.
+  evidence:
+    - In the native kun'yomi reading, it is pronounced shinobi, a shortened form of shinobi-no-mono (忍びの者).
+    - Ninja is the on'yomi (Early Middle Chinese–influenced) reading of the two kanji "忍者".
+  source: https://en.wikipedia.org/wiki/Ninja
+  example:
+    tatoeba: [224131, 61467]
+    jp: こっそり家に忍び込む。
+    en: I steal into the house.
+
+- word: くノ一
+  reading: くのいち
+  jmdict: 1922510
+  senses: [1]
+  category: people
+  note: A term for "woman", thought to come from characters resembling the three strokes of 女. Novelist Futaro Yamada's 1964 novel Ninpō Hakkenden largely popularized it for female ninja.
+  evidence:
+    - is a Japanese term for "woman" (女, onna)
+    - The term is thought to derive from the names of characters that resemble the three strokes in the Japanese kanji character for "woman"
+    - The term was largely popularized by novelist Futaro Yamada in his novel Ninpō Hakkenden (忍法八犬伝) in 1964.
+  source: https://en.wikipedia.org/wiki/Kunoichi
+  example:
+    tatoeba: [1331257, 1331361]
+    jp: 僕の姉はくノ一なんです。
+    en: My sister is a kunoichi.
+
+- word: 旗本
+  reading: はたもと
+  jmdict: 1756910
+  senses: [2]
+  category: people
+  eras: [edo]
+  note: A high-ranking samurai in the direct service of the Tokugawa shogunate, often translated "bannerman". Unlike the lower gokenin, a hatamoto had the right to an audience with the shogun.
+  evidence:
+    - was a high ranking samurai in the direct service of the Tokugawa shogunate of feudal Japan
+    - a hatamoto had the right to an audience with the shogun, whereas gokenin did not
+    - is often translated into English as "bannerman"
+  source: https://en.wikipedia.org/wiki/Hatamoto
+  example:
+    tatoeba: [910453, 911661]
+    jp: 旗本の屋敷で、歌留多の会が催された。
+    en: A karuta gathering was being held at the hatamoto's estate.
+
+- word: 足軽
+  reading: あしがる
+  jmdict: 1709000
+  senses: [1]
+  category: people
+  eras: [muromachi]
+  note: Literally "light of foot", peasant infantry employed by warlords to supplement the samurai. Their use became widespread in the Muromachi period.
+  evidence:
+    - Ashigaru (足軽; "light of foot") were peasant infantry employed by the warlords of Japan to supplement the samurai in their armies.
+    - it was during the Ashikaga shogunate (Muromachi period) that the use of ashigaru became prevalent
+  source: https://en.wikipedia.org/wiki/Ashigaru
+  example:
+    original: true
+    jp: 足軽たちが槍を持って走った。
+    en: The foot soldiers ran with their spears.
+
+- word: 奉行
+  reading: ぶぎょう
+  jmdict: 1515940
+  senses: [1]
+  category: people
+  note: A title given to samurai officials, often translated as commissioner, magistrate or governor. Other terms were added to describe each official's task, as in machi-bugyō (town magistrate).
+  evidence:
+    - Bugyō (奉行) was a title assigned to samurai officials in feudal Japan.
+    - Bugyō is often translated as commissioner, magistrate, or governor, and other terms would be added to the title to describe more specifically a given official's tasks or jurisdiction.
+    - machi-bugyō
+  source: https://en.wikipedia.org/wiki/Bugyō
+  example:
+    original: true
+    jp: 町奉行が事件を調べた。
+    en: The town magistrate investigated the case.
+
+- word: 公家
+  reading: くげ
+  jmdict: 1273290
+  senses: [1]
+  category: people
+  note: The aristocratic class that dominated the Imperial Court in Kyoto. With the rise of the Kamakura shogunate in the 12th century, it was eclipsed by the warrior class (bushi).
+  evidence:
+    - was a Japanese aristocratic class that dominated the Japanese Imperial Court in Kyoto
+    - until the rise of the Kamakura shogunate in the 12th century, at which point it was eclipsed by the bushi
+  source: https://en.wikipedia.org/wiki/Kuge
+  example:
+    original: true
+    jp: 公家は京の都に住んでいた。
+    en: The court nobles lived in the capital, Kyoto.
+
+- word: 関白
+  reading: かんぱく
+  jmdict: 1216030
+  senses: [1]
+  category: people
+  note: In theory the Emperor's chief advisor, in practice a regent assisting an adult emperor. Toyotomi Hideyoshi was the first Kampaku who was not a noble by birth.
+  evidence:
+    - The Kampaku (関白) was theoretically a sort of chief advisor for the Emperor, but was in practice the title of both first secretary and regent who assisted an adult emperor.
+    - Toyotomi Hideyoshi was the first person in history to become a Kampaku who was not a noble by birth
+  source: https://en.wikipedia.org/wiki/Sesshō_and_Kampaku
+  example:
+    original: true
+    jp: 秀吉は関白になった。
+    en: Hideyoshi became kampaku.
+
+- word: 花魁
+  reading: おいらん
+  jmdict: 1803450
+  senses: [1]
+  category: people
+  note: The highest-ranking courtesans, set above common yūjo by their refined training. They were expected to be well versed in singing, classical dance and music.
+  evidence:
+    - Oiran (花魁) is a collective term for the highest-ranking courtesans in Japanese history, who were considered to be above common prostitutes (known as yūjo (遊女, lit. 'woman of pleasure')) for their more refined entertainment skills and training.
+    - Oiran were expected to be well versed in the traditional arts of singing, classical dance and music
+  source: https://en.wikipedia.org/wiki/Oiran
+  example:
+    original: true
+    jp: 花魁が通りを歩いていた。
+    en: An oiran was walking down the street.
+
+- word: 志士
+  reading: しし
+  jmdict: 1309120
+  senses: [1]
+  category: people
+  eras: [bakumatsu]
+  note: Literally "men of high purpose", political activists of the Bakumatsu turmoil and early Meiji era. The term usually means anti-shogunate, pro-sonnō jōi samurai, mainly from Satsuma, Chōshū and Tosa.
+  evidence:
+    - literally 'men of high purpose'
+    - is a term used of Japanese political activists, active during the bakumatsu turmoil of the late Edo period and the early Meiji era
+    - The term is usually applied to the anti-shogunate, pro-sonnō jōi
+    - samurai primarily from the southwestern clans of Satsuma, Chōshū, and Tosa
+  source: https://en.wikipedia.org/wiki/Shishi_(Japan)
+  example:
+    original: true
+    jp: 志士たちは新しい日本を夢見た。
+    en: The shishi dreamed of a new Japan.
+
+- word: 新選組
+  reading: しんせんぐみ
+  jmdict: 2587860
+  senses: [1]
+  category: people
+  eras: [bakumatsu]
+  note: The "Newly Selected Corps", an elite group of swordsmen organized by commoners and low-ranking samurai and commissioned by the shogunate in 1863. It was founded to protect shogunate representatives in Kyoto and was active until 1869.
+  evidence:
+    - The Shinsengumi (新選組, "Newly Selected Corps") was a small secret police organization, an elite group of swordsmen organized by commoners and low-ranking samurai, commissioned by the bakufu (military government) during Japan's Bakumatsu period (late Tokugawa shogunate) in 1863.
+    - It was active until 1869.
+    - It was founded to protect shogunate representatives in Kyoto
+  source: https://en.wikipedia.org/wiki/Shinsengumi
+  example:
+    original: true
+    jp: 新選組は京都で活動していた。
+    en: The Shinsengumi operated in Kyoto.
+
+- word: 姫
+  reading: ひめ
+  jmdict: 1602150
+  senses: [1]
+  category: people
+  note: The Japanese word for a princess or a lady of higher birth. It originally referred to any beautiful woman.
+  evidence:
+    - Hime (姫) is the Japanese word for princess or a lady of higher birth.
+    - The word Hime initially referred to any beautiful female person.
+  source: https://en.wikipedia.org/wiki/Hime
+  example:
+    tatoeba: [1699760, 327977]
+    jp: 姫は帝に赦しを乞うた。
+    en: The princess begged forgiveness from the emperor.
+
+- word: 殿
+  reading: との
+  jmdict: 1442490
+  senses: [1]
+  category: people
+  note: Means roughly "lord" or "master". Attached to a name it is pronounced -dono (どの) and ranks below -sama in respect.
+  evidence:
+    - Tono (殿), pronounced -dono (どの) when attached to a name, roughly means "lord" or "master".
+    - This term lies below -sama in level of respect.
+  source: https://en.wikipedia.org/wiki/Japanese_honorifics
+  example:
+    original: true
+    jp: 殿、お待ちください！
+    en: My lord, please wait!
+
+- word: 父上
+  reading: ちちうえ
+  jmdict: 1497670
+  senses: [1]
+  category: people
+  note: 上 (ue, "above") marks a high level of respect. It is no longer common, but survives in reverent terms like 父上 "father" and 母上 "mother".
+  evidence:
+    - Ue (上) literally means "above", and denotes a high level of respect.
+    - While its use is no longer common, it is still seen in constructions like chichi-ue (父上), haha-ue (母上) and ane-ue (姉上), reverent terms for "father", "mother" and "older sister" respectively.
+  source: https://en.wikipedia.org/wiki/Japanese_honorifics
+  example:
+    original: true
+    jp: 父上、ただいま戻りました。
+    en: Father, I have returned.
+
+- word: 母上
+  reading: ははうえ
+  jmdict: 1515110
+  senses: [1]
+  category: people
+  note: A reverent word for "mother". Like 父上 and 姉上 (older sister), it uses 上 (ue, "above") to show high respect, a style no longer common.
+  evidence:
+    - Ue (上) literally means "above", and denotes a high level of respect.
+    - While its use is no longer common, it is still seen in constructions like chichi-ue (父上), haha-ue (母上) and ane-ue (姉上), reverent terms for "father", "mother" and "older sister" respectively.
+  source: https://en.wikipedia.org/wiki/Japanese_honorifics
+  example:
+    original: true
+    jp: 母上はお元気ですか。
+    en: Is Mother well?
+
+- word: 師匠
+  reading: ししょう
+  jmdict: 1308900
+  senses: [1]
+  category: people
+  note: A title used for martial arts instructors, alongside the more general sensei (先生).
+  evidence:
+    - Shishō (師匠), another title used for martial arts instructors.
+    - Japanese martial arts often use sensei (先生) to address teachers.
+  source: https://en.wikipedia.org/wiki/Japanese_honorifics
+  example:
+    tatoeba: [10779665, 10779672]
+    jp: 俺の師匠は悠々自適の生活をしている。
+    en: My master is living a life free from worldly cares.
+
+- word: 刀鍛冶
+  reading: かたなかじ
+  jmdict: 1446600
+  senses: [1]
+  category: people
+  note: Japanese swordsmithing is a labour-intensive process, developed from the sixth century, for forging blades such as katana, wakizashi, yari and naginata.
+  evidence:
+    - Japanese swordsmithing is the labour-intensive bladesmithing process developed in Japan beginning in the sixth century for forging traditionally made bladed weapons (nihonto) including katana, wakizashi, tantō, yari, naginata
+  source: https://en.wikipedia.org/wiki/Japanese_swordsmithing
+  anime: Demon Slayer's third season adapts the "Swordsmith Village" story arc.
+  anime_source: https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba
+  anime_evidence:
+    - A third season, covering the "Swordsmith Village" story arc
+  example:
+    original: true
+    jp: 刀鍛冶が新しい刀を打っている。
+    en: The swordsmith is forging a new sword.
+
+- word: 百姓
+  reading: ひゃくしょう
+  jmdict: 1488250
+  senses: [1, 4]
+  category: people
+  eras: [edo]
+  note: The peasants of Edo-period Japan. Older scholars ranked them below the samurai but above craftsmen and merchants; studies since about 1995 show those three groups were equal.
+  evidence:
+    - Older scholars believed that there were Shi-nō-kō-shō (士農工商) of "samurai, peasants (hyakushō), craftsmen, and merchants (chōnin)" under the daimyo
+    - However, various studies have revealed since about 1995 that the classes of peasants, craftsmen, and merchants under the samurai were equal
+  source: https://en.wikipedia.org/wiki/Four_occupations
+  example:
+    tatoeba: [115882, 287787]
+    jp: 彼の両親はお百姓でした。
+    en: His parents were farmers.
+
+- word: 町人
+  reading: ちょうにん
+  jmdict: 1428770
+  senses: [1]
+  category: people
+  eras: [edo]
+  note: The townspeople, especially merchants, of Edo-period Japan. Older scholars placed merchants (chōnin) at the bottom of a four-class hierarchy, but studies since about 1995 show peasants, craftsmen and merchants were equal.
+  evidence:
+    - Older scholars believed that there were Shi-nō-kō-shō (士農工商) of "samurai, peasants (hyakushō), craftsmen, and merchants (chōnin)" under the daimyo
+    - However, various studies have revealed since about 1995 that the classes of peasants, craftsmen, and merchants under the samurai were equal
+  source: https://en.wikipedia.org/wiki/Four_occupations
+  example:
+    original: true
+    jp: 江戸の町人は芝居を楽しんだ。
+    en: The townspeople of Edo enjoyed the theater.
+
+# ---------------------------------------------------------------------------
+# 3. GOVERNMENT & SOCIETY
+# ---------------------------------------------------------------------------
+
+- word: 幕府
+  reading: ばくふ
+  jmdict: 1524820
+  senses: [1]
+  category: society
+  note: The shogun's government, literally "government from the curtain", after the semi-open tent (maku) used as a battlefield headquarters. The bakufu did the actual administration while the imperial court kept only nominal authority.
+  evidence:
+    - literally meaning "government from the curtain"
+    - a type of semi-open tent called a maku, a temporary battlefield headquarters
+    - They were the ones who carried out the actual duties of administration, while the imperial court retained only nominal authority.
+  source: https://en.wikipedia.org/wiki/Shogun
+  example:
+    tatoeba: [338497, 280517]
+    jp: 徳川幕府は１８６８年に終わりを告げた。
+    en: The Tokugawa Shogunate came to an end in 1868.
+
+- word: 藩
+  reading: はん
+  jmdict: 1481760
+  senses: [1]
+  category: society
+  eras: [edo]
+  note: The domain of a daimyo in the Edo period and early Meiji period. The han system was abolished in the 1870s.
+  evidence:
+    - is a Japanese historical term for the estate of a daimyo in the Edo period (1603–1868) and early Meiji period (1868–1912)
+    - until they were abolished in the 1870s
+  source: https://en.wikipedia.org/wiki/Han_system
+  example:
+    tatoeba: [76172, 327546]
+    jp: 江戸時代に、各藩の奨励策によって、全国各地に地場産業が興った。
+    en: Local industry flourished throughout the land in the Edo period thanks to the promotional efforts by each clan.
+
+- word: 朝廷
+  reading: ちょうてい
+  jmdict: 1428490
+  senses: [1]
+  category: society
+  note: The Imperial Court in Kyoto was the nominal ruling government of Japan from 794 until the Meiji period, when the court moved to Tokyo.
+  evidence:
+    - The Imperial Court in Kyoto was the nominal ruling government of Japan from 794 AD until the Meiji period (1868–1912), after which the court was moved from Kyoto (formerly Heian-kyō) to Tokyo
+  source: https://en.wikipedia.org/wiki/Imperial_Court_in_Kyoto
+  example:
+    original: true
+    jp: 朝廷は京都にあった。
+    en: The Imperial Court was in Kyoto.
+
+- word: 天皇
+  reading: てんのう
+  jmdict: 1582030
+  senses: [1]
+  category: society
+  note: The hereditary monarch and head of state of Japan. Today the Constitution defines the emperor as the symbol of the state and of the unity of the people.
+  evidence:
+    - The Emperor of Japan is the hereditary monarch and head of state of Japan.
+    - The emperor is defined by the Constitution of Japan as the symbol of the Japanese state and the unity of the Japanese people
+  source: https://en.wikipedia.org/wiki/Emperor_of_Japan
+  example:
+    tatoeba: [125041, 278952]
+    jp: 天皇は国民の統合の象徴である。
+    en: The Emperor is the symbol of the unity of the people.
+
+- word: 城
+  reading: しろ
+  jmdict: 1355710
+  senses: [1]
+  category: society
+  note: Japanese castles (shiro; on'yomi jō) are fortresses built mainly of wood and stone. They took their best-known form in the 16th century.
+  evidence:
+    - 'Japanese castles (城, kun''yomi: shiro; on''yomi: jō) are fortresses constructed primarily of wood and stone.'
+    - came into their best-known form in the 16th century
+  source: https://en.wikipedia.org/wiki/Japanese_castle
+  example:
+    tatoeba: [11870720, 10029333]
+    jp: お城は木造です。
+    en: The castle is wooden.
+
+- word: 天守閣
+  reading: てんしゅかく
+  jmdict: 1439320
+  senses: [1]
+  category: society
+  eras: [azuchi_momoyama]
+  note: The main keep (tenshu) of a Japanese castle. Oda Nobunaga's Azuchi Castle was the first castle in Japan to have one.
+  evidence:
+    - In 1576, Oda Nobunaga was among the first to build one of these palace-like castles
+    - Azuchi Castle was Japan's first castle to have a tenshu (天守, main keep)
+  source: https://en.wikipedia.org/wiki/Japanese_castle
+  example:
+    original: true
+    jp: 天守閣から町がよく見える。
+    en: You can see the town well from the castle keep.
+
+- word: 城下町
+  reading: じょうかまち
+  jmdict: 1355730
+  senses: [1]
+  category: society
+  note: Literally "castle city", the towns at the centre of a feudal lord's domain. They concentrated the lord's military power around a single central citadel.
+  evidence:
+    - The jōkamachi (城下町, lit. 'castle city') were centres of the domains of the feudal lords in medieval Japan.
+    - concentrated around a single, central citadel
+  source: https://en.wikipedia.org/wiki/Jōkamachi
+  example:
+    tatoeba: [75769, 327949]
+    jp: 彼は農夫に身をやつして城下町に潜入した。
+    en: Disguising himself as a peasant, he crept into the castle town.
+
+- word: 参勤交代
+  reading: さんきんこうたい
+  jmdict: 1302250
+  senses: [1]
+  category: society
+  eras: [edo]
+  note: '"Alternate attendance": a Tokugawa policy that made most daimyo alternate every year between their domain and Edo. The costly journeys and residences drained their finances and kept them militarily weak.'
+  evidence:
+    - "'alternate attendance') was a policy of the Tokugawa shogunate during most of the Edo period, created to control the daimyo"
+    - It required most daimyo to alternate between living in their domain and in the shogunate's capital, Edo, every year.
+    - was a constant drain on the finances of the daimyo, which greatly increased the shogunate's control over them and kept them militarily weak
+  source: https://en.wikipedia.org/wiki/Sankin-kōtai
+  example:
+    original: true
+    jp: 大名は参勤交代で江戸へ向かった。
+    en: The daimyo set off for Edo for his alternate attendance.
+
+- word: 鎖国
+  reading: さこく
+  jmdict: 1291740
+  senses: [2]
+  category: society
+  eras: [edo]
+  note: Literally "locked country", the Tokugawa policy that severely limited foreign trade and banned almost all foreigners. Japan was not completely isolated, though; there was extensive trade with China through Nagasaki.
+  evidence:
+    - "lit. 'locked country') was the isolationist foreign policy of the Japanese Tokugawa shogunate"
+    - relations and trade between Japan and other countries were severely limited, and almost all foreign nationals were banned from entering Japan
+    - Japan was not completely isolated under the sakoku policy.
+    - There was extensive trade with China through the port of Nagasaki
+  source: https://en.wikipedia.org/wiki/Sakoku
+  example:
+    tatoeba: [76419, 327301]
+    jp: まぁ、日本も鎖国していたわけだしなあ。
+    en: Well, after all Japan also cut itself off from the world.
+
+- word: 切腹
+  reading: せっぷく
+  jmdict: 1385200
+  senses: [1]
+  category: society
+  note: Literally "cutting the belly", ritual suicide by disembowelment, also called harakiri. Originally reserved for samurai, it also became a capital punishment for samurai who committed serious offenses.
+  evidence:
+    - "lit. 'cutting [the] belly'"
+    - also called harakiri
+    - is a form of Japanese ritualistic suicide by disembowelment
+    - It was originally reserved for samurai
+    - had also become a capital punishment for samurai who had committed serious offenses
+  source: https://en.wikipedia.org/wiki/Seppuku
+  example:
+    original: true
+    jp: 彼は切腹を命じられた。
+    en: He was ordered to commit seppuku.
+
+- word: 武士道
+  reading: ぶしどう
+  jmdict: 1498620
+  senses: [1]
+  category: society
+  note: 'Often described as one moral code every samurai had to follow, but historically samurai followed multiple warrior codes that varied by clan, person and era. Nitobe Inazō''s book Bushido: The Soul of Japan made the term known internationally.'
+  evidence:
+    - Bushido is often described as a specific moral code that all members of the samurai class were obligated to follow. However, historically, the samurai adhered to multiple warrior codes, and the interpretations varied per samurai clan, individuals, and eras.
+    - 'Bushido is commonly associated with the moral norms of Nitobe Inazō''s Bushido: The Soul of Japan (1900), because his book popularized the term bushido internationally.'
+  source: https://en.wikipedia.org/wiki/Bushido
+  anime: Usually shown as a single code of honour, closer to Nitobe's romanticized version than to the varied historical codes.
+  anime_source: https://en.wikipedia.org/wiki/Bushido
+  anime_evidence:
+    - However, it is a romanticized interpretation of bushido that differs from other historical literature by the samurai.
+  example:
+    original: true
+    jp: 彼は武士道を重んじている。
+    en: He values bushido.
+
+- word: 下克上
+  reading: げこくじょう
+  jmdict: 1592790
+  senses: [1]
+  category: society
+  eras: [sengoku]
+  note: Someone of lower position overthrowing a superior by military or political might. Instances date back to the Sengoku period, when Oda Nobunaga and Toyotomi Hideyoshi rose to power.
+  evidence:
+    - refers to someone of a lower position overthrowing or overruling someone of a higher position using military or political might
+    - Instances of gekokujō date back to the 15th–16th century Sengoku period.
+    - Oda Nobunaga and Toyotomi Hideyoshi were able to create fervour and acquire political and military power
+  source: https://en.wikipedia.org/wiki/Gekokujō
+  example:
+    original: true
+    jp: 戦国時代は下克上の時代だった。
+    en: The Sengoku period was an age of gekokujō.
+
+- word: 天下統一
+  reading: てんかとういつ
+  jmdict: 2050570
+  senses: [1]
+  category: society
+  eras: [azuchi_momoyama]
+  note: Oda Nobunaga launched a war to unify Japan by force. His successor Toyotomi Hideyoshi completed the unification, marking the end of the Sengoku period.
+  evidence:
+    - launching a war of conquest to politically unify Japan by force
+    - His successor Toyotomi Hideyoshi completed Nobunaga's campaign of unification and enacted reforms to consolidate his rule, marking the end of the Sengoku period.
+  source: https://en.wikipedia.org/wiki/Azuchi–Momoyama_period
+  example:
+    original: true
+    jp: 信長は天下統一を目指した。
+    en: Nobunaga aimed to unify the country.
+
+- word: 関所
+  reading: せきしょ
+  jmdict: 1215860
+  senses: [1]
+  category: society
+  eras: [edo]
+  note: A checkpoint on a road. The best known, the Hakone Barrier, was set up by the Tokugawa shogunate on the Tōkaidō highway between Edo and Kyoto.
+  evidence:
+    - was a security checkpoint which was established by the Tokugawa Shogunate on the Tōkaidō highway connecting the capital of Edo with Kyoto in Edo period Japan
+  source: https://en.wikipedia.org/wiki/Hakone_Barrier
+  example:
+    original: true
+    jp: 旅人は関所で止められた。
+    en: The traveler was stopped at the checkpoint.
+
+- word: 大奥
+  reading: おおおく
+  jmdict: 1413100
+  senses: [1]
+  category: society
+  eras: [edo]
+  note: The "great interior", the women's quarters of Edo Castle where the women connected to the reigning shogun lived.
+  evidence:
+    - The Ōoku (大奥, "great interior") was historically the women's quarters of Edo Castle, the section where the women connected to the reigning shōgun resided.
+  source: https://en.wikipedia.org/wiki/Ōoku
+  example:
+    original: true
+    jp: 大奥には多くの女性が仕えていた。
+    en: Many women served in the Ōoku.
+
+- word: 遊郭
+  reading: ゆうかく
+  jmdict: 1542180
+  senses: [1]
+  category: society
+  note: The legal red-light districts of Japanese history. The highest-ranking courtesans who worked there were known as oiran.
+  evidence:
+    - Yūkaku (遊廓) were legal red-light districts in Japanese history
+    - the higher ranks of which were known as oiran
+  source: https://en.wikipedia.org/wiki/Yūkaku
+  example:
+    original: true
+    jp: その遊郭は川の近くにあった。
+    en: That pleasure quarter was near the river.
+
+- word: 寺子屋
+  reading: てらこや
+  jmdict: 1664550
+  senses: [1]
+  category: society
+  eras: [edo]
+  note: Private schools that taught reading and writing to the children of commoners in the Edo period. They developed from educational facilities founded in Buddhist temples.
+  evidence:
+    - were private educational institutions that taught reading and writing to the children of Japanese commoners during the Edo period
+    - as a development from educational facilities founded in Buddhist temples
+  source: https://en.wikipedia.org/wiki/Terakoya
+  example:
+    original: true
+    jp: 子どもたちは寺子屋で字を習った。
+    en: The children learned to write at the terakoya.
+
+- word: 士農工商
+  reading: しのうこうしょう
+  jmdict: 1307490
+  senses: [1]
+  category: society
+  eras: [edo]
+  note: An old model of Edo society as samurai, peasants, craftsmen and merchants in ranked order. Studies since about 1995 show the three classes under the samurai were equal, and the old hierarchy chart has been removed from Japanese history textbooks.
+  evidence:
+    - Older scholars believed that there were Shi-nō-kō-shō (士農工商) of "samurai, peasants (hyakushō), craftsmen, and merchants (chōnin)" under the daimyo
+    - However, various studies have revealed since about 1995 that the classes of peasants, craftsmen, and merchants under the samurai were equal, and the old hierarchy chart has been removed from Japanese history textbooks.
+  source: https://en.wikipedia.org/wiki/Four_occupations
+  example:
+    original: true
+    jp: 士農工商という言葉を習った。
+    en: I learned the term shi-nō-kō-shō.
+
+- word: 切り捨て御免
+  reading: きりすてごめん
+  jmdict: 2628720
+  senses: [1]
+  category: society
+  note: The feudal-era right of samurai to strike down a lower-class person who compromised their honour, abolished in 1876. The phrase itself is not from the Edo period; historical sources call it uchi-sute or burei-uchi.
+  evidence:
+    - the right of samurai to strike and potentially kill with their sword anyone of a lower class who compromised their honour
+    - This right was abolished in 1876
+    - Contrary to popular belief, this exact term did not originate in the Edo period. The real name used in historical sources is either uchi-sute
+    - or burei-uchi
+  source: https://en.wikipedia.org/wiki/Kiri-sute_gomen
+  example:
+    original: true
+    jp: 切り捨て御免という言葉を知っていますか。
+    en: Do you know the phrase kiri-sute gomen?
+
+- word: 尊王攘夷
+  reading: そんのうじょうい
+  jmdict: 1664270
+  senses: [1]
+  category: society
+  eras: [bakumatsu]
+  note: '"Revere the emperor, expel the barbarians": the slogan of a movement of the 1850s and 1860s that sought to overthrow the Tokugawa shogunate and restore the power of the Emperor.'
+  evidence:
+    - "\"revere the emperor, expel the barbarians\") was a yojijukugo (four-character compound) phrase used as the rallying cry and slogan of a political movement in Japan in the 1850s and 1860s, during the Bakumatsu period"
+    - the movement sought to overthrow the Tokugawa shogunate and restore the power of the Emperor of Japan
+  source: https://en.wikipedia.org/wiki/Sonnō_jōi
+  example:
+    original: true
+    jp: 彼らは尊王攘夷を唱えた。
+    en: They called for sonnō jōi.
+
+- word: 黒船
+  reading: くろふね
+  jmdict: 1287890
+  senses: [1]
+  category: society
+  note: An Edo-period name for Western ships, first Portuguese merchant ships in the 16th century and then American warships in the 19th. The Portuguese carracks had hulls painted black with pitch.
+  evidence:
+    - were the names given to both Portuguese merchant ships and American warships arriving in Japan in the 16th and 19th centuries, respectively
+    - The large carracks engaged in this trade had the hull painted black with pitch
+    - Edo period term
+  source: https://en.wikipedia.org/wiki/Black_Ships
+  example:
+    original: true
+    jp: 港に黒船が現れた。
+    en: Black ships appeared in the harbor.
+
+- word: 明治維新
+  reading: めいじいしん
+  jmdict: 1532470
+  senses: [1]
+  category: society
+  eras: [bakumatsu, meiji]
+  note: The 1868 political event that restored the Emperor's executive power under Emperor Meiji and led to the Westernisation of Japan.
+  evidence:
+    - was a political event that restored the Emperor of Japan's executive power in Japan in 1868 under Emperor Meiji and led to the Westernisation of Japan
+  source: https://en.wikipedia.org/wiki/Meiji_Restoration
+  example:
+    original: true
+    jp: 明治維新について調べています。
+    en: I'm researching the Meiji Restoration.
+
+- word: 廃刀令
+  reading: はいとうれい
+  jmdict: 2015170
+  senses: [1]
+  category: society
+  eras: [meiji]
+  note: The Sword Abolishment Edict of March 28, 1876, which banned carrying weapons in public except for former daimyo, the military and law enforcement. It was one of several steps that removed the samurai class's privileges.
+  evidence:
+    - was an edict issued by the Meiji government of Japan on March 28, 1876, which prohibited people, with the exception of former lords (daimyōs), the military, and law enforcement officials, from carrying weapons in public
+    - The Haitōrei was one of a series of steps taken by the government to abolish the traditional privileges of the samurai class.
+  source: https://en.wikipedia.org/wiki/Haitō_Edict
+  anime: Rurouni Kenshin's story begins in 1878, two years after this edict.
+  anime_source: https://en.wikipedia.org/wiki/Rurouni_Kenshin
+  anime_evidence:
+    - The story begins in 1878, the 11th year of the Meiji era in Japan
+  example:
+    original: true
+    jp: 廃刀令により、刀を持ち歩けなくなった。
+    en: Because of the Sword Abolishment Edict, people could no longer carry swords.
+
+# ---------------------------------------------------------------------------
+# 4. WEAPONS, ARMOR & COMBAT
+# ---------------------------------------------------------------------------
+
+- word: 刀
+  reading: かたな
+  jmdict: 1446420
+  senses: [1]
+  category: combat
+  note: A curved, single-edged Japanese sword with a long grip for two hands. It developed later than the tachi and was worn with the edge facing upward.
+  evidence:
+    - is a Japanese sword characterized by a curved, single-edged blade with a circular or squared guard and long grip to accommodate two hands
+    - Developed later than the tachi, it was used by samurai in feudal Japan and worn with the edge facing upward.
+  source: https://en.wikipedia.org/wiki/Katana
+  anime: Rurouni Kenshin's hero carries a reverse-bladed katana because he has vowed never to kill again.
+  anime_source: https://en.wikipedia.org/wiki/Rurouni_Kenshin
+  anime_evidence:
+    - Having vowed to never kill again, he now wields a reverse-bladed katana.
+  example:
+    tatoeba: [12020410, 3820404]
+    jp: 綺麗な刀だな。
+    en: It's a beautiful sword.
+
+- word: 太刀
+  reading: たち
+  jmdict: 1408340
+  senses: [2]
+  category: combat
+  note: A sabre-like sword that preceded the katana and was the mainstream Japanese sword from 900 to 1596. Even after the katana became mainstream, high-ranking samurai often wore tachi.
+  evidence:
+    - A tachi (太刀) is a type of sabre-like traditionally made Japanese sword
+    - The tachi style of swords preceded the development of the katana
+    - Tachi were the mainstream Japanese swords of the Kotō period between 900 and 1596.
+    - when katana became the mainstream, tachi were often worn by high-ranking samurai
+  source: https://en.wikipedia.org/wiki/Tachi
+  example:
+    original: true
+    jp: 武士は太刀を腰に下げていた。
+    en: The warrior wore a tachi hanging at his side.
+
+- word: 脇差
+  reading: わきざし
+  jmdict: 1562540
+  senses: [1]
+  category: combat
+  note: Literally "side-inserted", a sword worn by samurai pushed through the sash at the side. The longer tachi, by contrast, hung from a cord.
+  evidence:
+    - "lit. 'side-inserted'"
+    - Its name refers to the practice of wearing it inserted through one's obi or sash at one's side, whereas the larger tachi sword was worn slung from a cord.
+  source: https://en.wikipedia.org/wiki/Wakizashi
+  example:
+    original: true
+    jp: 侍は刀と脇差を差していた。
+    en: The samurai wore a katana and a wakizashi.
+
+- word: 日本刀
+  reading: にほんとう
+  jmdict: 1464780
+  senses: [1]
+  category: combat
+  note: The general term for traditionally made Japanese swords, including the katana, tachi, ōdachi, wakizashi and tantō. The word nihontō became more common in the late Tokugawa shogunate, to tell them apart from imported Western swords.
+  evidence:
+    - is one of several types of traditionally made swords from Japan
+    - Some of the more commonly known types of Japanese swords are the katana, tachi, ōdachi, wakizashi, and tantō.
+    - The word nihontō became more common in Japan in the late Tokugawa shogunate. Due to importation of Western swords, the word nihontō was adopted to distinguish it from the West
+  source: https://en.wikipedia.org/wiki/Japanese_sword
+  example:
+    original: true
+    jp: 博物館で古い日本刀を見た。
+    en: I saw an old Japanese sword at the museum.
+
+- word: 鞘
+  reading: さや
+  jmdict: 1352120
+  senses: [1]
+  category: combat
+  note: The scabbard of a Japanese sword, traditionally made of lacquered wood. A cord called the sageo ties it to the belt.
+  evidence:
+    - "Saya (鞘): The saya is a wooden scabbard for the blade; traditionally of lacquered wood."
+    - The sageo is the cord used to tie saya to the belt/obi when worn.
+  source: https://en.wikipedia.org/wiki/Japanese_sword_mountings
+  example:
+    tatoeba: [783446, 783751]
+    jp: やがて彼は白刃を鞘に収めた。
+    en: Eventually, he returned the sword to its sheath.
+
+- word: 鍔
+  reading: つば
+  jmdict: 1433790
+  senses: [1]
+  category: combat
+  note: The hand guard of a Japanese sword. Washers called seppa sit above and below it to tighten the fittings.
+  evidence:
+    - "Tsuba (鍔 or 鐔): The tsuba is a hand guard."
+    - The seppa are washers above and below the tsuba to tighten the fittings.
+  source: https://en.wikipedia.org/wiki/Japanese_sword_mountings
+  example:
+    original: true
+    jp: この刀の鍔は美しい。
+    en: This sword's guard is beautiful.
+
+- word: 鎧
+  reading: よろい
+  jmdict: 1204740
+  senses: [1]
+  category: combat
+  note: Japanese armour first appeared in the 4th century. The distinctive samurai armours ō-yoroi and dō-maru appeared in the Heian period.
+  evidence:
+    - Japanese armour first appeared in the 4th century
+    - During the Heian period (794–1185), the unique Japanese samurai armour ō-yoroi and dō-maru appeared.
+  source: https://en.wikipedia.org/wiki/Japanese_armour
+  example:
+    tatoeba: [184635, 21762]
+    jp: 鎧をつけている人は、転ぶと大きな音がする。
+    en: He who wears armor falls with a big crash!
+
+- word: 兜
+  reading: かぶと
+  jmdict: 1209030
+  senses: [1]
+  category: combat
+  note: A helmet first used by ancient warriors that became an important part of samurai armour. Japanese households display miniature kabuto every year on Children's Day, May 5.
+  evidence:
+    - is a type of helmet first used by ancient Japanese warriors that, in later periods, became an important part of the traditional Japanese armour worn by the samurai class
+    - Every year on Children's Day, May 5, Japanese households display miniature kabuto and samurai armor
+  source: https://en.wikipedia.org/wiki/Kabuto
+  example:
+    tatoeba: [147195, 267366]
+    jp: 勝って兜の緒を締めよ。
+    en: You must keep up your guard even after a victory.
+
+- word: 弓
+  reading: ゆみ
+  jmdict: 1228490
+  senses: [1]
+  category: combat
+  note: An important samurai weapon, most famously an asymmetrical longbow more than 2 m long. It is shot with Japanese arrows called ya (矢).
+  evidence:
+    - The yumi was an important weapon of the samurai warrior during the feudal period of Japan. It is typically shot with Japanese arrows known as ya.
+    - The most famous style of yumi is an asymmetrically shaped long bow with a length of more than 2 m
+  source: https://en.wikipedia.org/wiki/Yumi
+  example:
+    tatoeba: [75282, 328437]
+    jp: この弓は張りが強いです。
+    en: This bow has a strong draw.
+
+- word: 槍
+  reading: やり
+  jmdict: 1400500
+  senses: [1]
+  category: combat
+  note: The straight-headed Japanese spear. The word first appears in writing in 1334, but the weapon did not become popular until the late 15th century.
+  evidence:
+    - or more specifically, the straight-headed spear
+    - The term yari appeared for the first time in written sources in 1334, but this type of spear did not become popular until the late 15th century.
+  source: https://en.wikipedia.org/wiki/Yari
+  example:
+    tatoeba: [101955, 301737]
+    jp: 彼は敵目がけて槍を投げつけた。
+    en: He hurled a spear at his enemy.
+
+- word: 薙刀
+  reading: なぎなた
+  jmdict: 1459680
+  senses: [1]
+  category: combat
+  note: Literally "mowing sword", a polearm with a curved single-edged blade used by samurai, foot soldiers and warrior monks. It is the iconic weapon of the onna-musha, female warriors of the nobility.
+  evidence:
+    - "lit. 'mowing sword') is a polearm"
+    - Naginata were originally used by the samurai class of feudal Japan, as well as by ashigaru (foot soldiers) and sōhei (warrior monks).
+    - The naginata is the iconic weapon of the onna-musha, a type of female warrior belonging to the Japanese nobility.
+  source: https://en.wikipedia.org/wiki/Naginata
+  example:
+    tatoeba: [1018204, 1018206]
+    jp: 薙刀は日本の伝統的な武道の一つだ。
+    en: Naginata is one of Japan's traditional martial arts.
+
+- word: 一騎打ち
+  reading: いっきうち
+  jmdict: 1587430
+  senses: [1]
+  category: combat
+  note: Early bushi warfare was a ritualized combat, usually between two warriors who challenged each other with mounted archery.
+  evidence:
+    - The original warfare of the bushi was not a thing for commoners; it was a ritualized combat usually between two warriors, who would challenge each other via mounted archery.
+  source: https://en.wikipedia.org/wiki/Yari
+  example:
+    original: true
+    jp: 二人の武将が一騎打ちをした。
+    en: The two commanders fought one-on-one.
+
+- word: 手裏剣
+  reading: しゅりけん
+  jmdict: 1328400
+  senses: [1]
+  category: combat
+  note: Literally "hand-hidden blade", a concealed weapon used by samurai or ninja as a hidden dagger or to distract or misdirect an opponent.
+  evidence:
+    - "lit. 'hand-hidden blade') is a Japanese concealed weapon used by samurai or ninja or in martial arts as a hidden dagger or metsubushi to distract or misdirect."
+  source: https://en.wikipedia.org/wiki/Shuriken
+  example:
+    original: true
+    jp: 忍者は手裏剣を投げた。
+    en: The ninja threw a shuriken.
+
+- word: クナイ
+  reading: クナイ
+  jmdict: 2026330
+  senses: [1, 2]
+  category: combat
+  note: A multipurpose tool thought to come from the masonry trowel. A rope on the handle let it work as a grip, an anchor or piton, or part of a makeshift spear.
+  evidence:
+    - is a Japanese multipurpose tool thought to be originally derived from the masonry trowel
+    - to be strapped to a stick as a makeshift spear
+    - to be used as an anchor or piton
+  source: https://en.wikipedia.org/wiki/Kunai
+  anime: Usually shown as a ninja's throwing knife rather than a tool.
+  example:
+    original: true
+    jp: 忍者はクナイを使って壁を登った。
+    en: The ninja climbed the wall using a kunai.
+
+- word: 居合
+  reading: いあい
+  jmdict: 1950870
+  senses: [1]
+  category: combat
+  note: Iai (short for iaidō) is a martial art focused on drawing the sword quickly and responding to sudden attacks. Practice covers drawing, cutting, shaking blood from the blade and re-sheathing.
+  evidence:
+    - Iaidō (居合道), abbreviated iai (居合), is a Japanese martial art that emphasizes being aware and capable of quickly drawing the sword and responding to sudden attacks.
+    - drawing the sword from its scabbard (or saya), striking or cutting an opponent, shaking blood from the blade, and replacing the sword in the scabbard
+  source: https://en.wikipedia.org/wiki/Iaido
+  example:
+    tatoeba: [1018173, 1018175]
+    jp: 武田さんは剣道３段、居合道２段。
+    en: Takeda holds a 3rd dan in kendo, and a 2nd dan in iaido.
+
+- word: 剣術
+  reading: けんじゅつ
+  jmdict: 1256870
+  senses: [1]
+  category: combat
+  note: The umbrella term for the old schools of Japanese swordsmanship, especially those from before the Meiji Restoration. It means "sword techniques", as opposed to kendo, "the way of the sword".
+  evidence:
+    - is an umbrella term for all (ko-budō) schools of Japanese swordsmanship, in particular those that predate the Meiji Restoration
+    - means "sword techniques", as opposed to kendo, which means "the way of the sword"
+  source: https://en.wikipedia.org/wiki/Kenjutsu
+  example:
+    original: true
+    jp: 彼は幼い頃から剣術を学んだ。
+    en: He has studied swordsmanship since he was young.
+
+- word: 剣道
+  reading: けんどう
+  jmdict: 1256910
+  senses: [1]
+  category: combat
+  note: Literally "way of the sword", a modern martial art descended from kenjutsu that uses bamboo swords (shinai) and protective armour. It began as the samurai's customary swordsmanship exercises.
+  evidence:
+    - is a modern Japanese martial art, descended from kenjutsu
+    - that uses bamboo swords (shinai) as well as protective armor (bōgu). It began as samurai warriors' customary swordsmanship exercises
+  source: https://en.wikipedia.org/wiki/Kendo
+  example:
+    tatoeba: [8823782, 6297791]
+    jp: 剣道は竹刀と防具を使って行う日本の武道です。
+    en: Kendo is a Japanese martial art which uses bamboo swords and protective armour.
+
+- word: 流派
+  reading: りゅうは
+  jmdict: 1552520
+  senses: [1]
+  category: combat
+  note: A school or school of thought; the suffix -ryū (流) marks one, as in a sword style. Japanese martial arts are classified into ryūha, each usually with its own curriculum, ranks and licences.
+  evidence:
+    - used here in the sense of ryūha (流派, a school or a school of thought)) is the Japanese term referring to a school in any discipline
+    - Japanese martial arts are often classified and codified into ryūha. Usually a given style will have its own curriculum, ranks and licensure system.
+  source: https://en.wikipedia.org/wiki/Ryū_(school)
+  example:
+    tatoeba: [5020178, 953341]
+    jp: いくつの流派に参加してきたのですか？
+    en: How many different schools have you attended?
+
+- word: 道場
+  reading: どうじょう
+  jmdict: 1454220
+  senses: [1]
+  category: combat
+  note: Literally "place of the Way", a hall for training, traditionally in the martial arts. The word comes from Buddhism.
+  evidence:
+    - The term literally means "place of the Way" in Japanese.
+    - This is traditionally in the field of martial arts.
+    - The word dōjō originates from Buddhism.
+  source: https://en.wikipedia.org/wiki/Dojo
+  example:
+    original: true
+    jp: 毎朝、道場で稽古をする。
+    en: I train at the dojo every morning.
+
+- word: 木刀
+  reading: ぼくとう
+  jmdict: 1622000
+  senses: [1]
+  category: combat
+  note: A wooden sword used for training in kenjutsu, usually the size and shape of a katana. It is traditionally made of red or white oak.
+  evidence:
+    - is a Japanese wooden sword used for training in kenjutsu. It is usually the size and shape of a katana
+    - Bokken are traditionally composed of red oak or white oak
+  source: https://en.wikipedia.org/wiki/Bokken
+  example:
+    original: true
+    jp: 木刀で素振りをする。
+    en: I practice swings with a wooden sword.
+
+- word: 竹刀
+  reading: しない
+  jmdict: 1422340
+  senses: [1]
+  category: combat
+  note: A sword, usually of bamboo, used for practice and competition in kendo. Training with bamboo instead of a sword is first credited to Kamiizumi Nobutsuna (1508–1572?).
+  evidence:
+    - is a Japanese sword typically made of bamboo used for practice and competition in kendō
+    - The earliest use of a bamboo weapon to train with instead of a sword is credited to Kamiizumi Nobutsuna (1508–1572?)
+  source: https://en.wikipedia.org/wiki/Shinai
+  example:
+    original: true
+    jp: 竹刀を持って道場に入った。
+    en: I entered the dojo holding a bamboo sword.
+
+- word: 介錯
+  reading: かいしゃく
+  jmdict: 1198090
+  senses: [1]
+  category: combat
+  note: Beheading a person who has performed seppuku, done by an appointed kaishakunin at the moment of agony. It spares the condemned person a prolonged, painful death.
+  evidence:
+    - is a man appointed to behead an individual who has performed seppuku, Japanese ritual suicide, at the moment of agony. The role played by the kaishakunin is called kaishaku.
+    - This approach spares the condemned person from prolonged pain before death.
+  source: https://en.wikipedia.org/wiki/Kaishakunin
+  example:
+    original: true
+    jp: 友が介錯を務めた。
+    en: His friend acted as his second.
+
+- word: 武者修行
+  reading: むしゃしゅぎょう
+  jmdict: 1674420
+  senses: [1]
+  category: combat
+  note: A samurai's training quest or pilgrimage, wandering the land to hone his skills without the protection of family or school. It could include training with other schools, duels and bodyguard work.
+  evidence:
+    - is a samurai warrior's quest or pilgrimage
+    - would wander the land practicing and honing his skills without the protection of his family or school
+    - Possible activities include training with other schools, dueling, performing bodyguard or mercenary work
+  source: https://en.wikipedia.org/wiki/Musha_shugyō
+  example:
+    original: true
+    jp: 彼は武者修行の旅に出た。
+    en: He set off on a warrior's training journey.
+
+- word: 仇討ち
+  reading: あだうち
+  jmdict: 1227440
+  senses: [1]
+  category: combat
+  eras: [edo]
+  note: In the Akō incident of 1703, a band of rōnin avenged their former master's death; it is one of Japan's three major vengeance (adauchi) incidents. Afterwards, 46 of the rōnin were sentenced to seppuku.
+  evidence:
+    - a band of rōnin (lordless samurai) avenged the death of their former master on 31 January 1703
+    - It is among the three major vengeance (adauchi 仇討ち) incidents in Japan
+    - 46 rōnin sentenced to ritual suicide (seppuku) on 4 February 1703, with 1 pardoned
+  source: https://en.wikipedia.org/wiki/Forty-seven_rōnin
+  example:
+    tatoeba: [410315, 410309]
+    jp: 誰がカールの仇討ちをする？
+    en: Who will avenge the death of Karl?
+
+# ---------------------------------------------------------------------------
+# 5. RELIGION & THE SUPERNATURAL
+# ---------------------------------------------------------------------------
+
+- word: 鬼
+  reading: おに
+  jmdict: 1224190
+  senses: [1, 3]
+  category: supernatural
+  note: 'A kind of yōkai: a demon or ogre believed to live in caves, deep in the mountains, or in hell. Oni are typically shown as hulking figures with horns, massive teeth, and red, blue, black or yellow skin.'
+  evidence:
+    - is a kind of yōkai, demon, orc, ogre, or troll in Japanese folklore. They are believed to live in caves, deep within mountains, or in hell.
+    - They are typically portrayed as hulking figures with one or more horns growing out of their heads, massive teeth
+    - They are typically depicted with red, blue, black, or yellow colored skin
+  source: https://en.wikipedia.org/wiki/Oni
+  anime: Demon Slayer (鬼滅の刃) is set in Taishō-era Japan, where a secret "Demon Slayer Corps" fights demons.
+  anime_source: https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba
+  anime_evidence:
+    - In Taishō era Japan, a secret organization known as the "Demon Slayer Corps" has waged a war against demons for centuries.
+  example:
+    tatoeba: [182945, 20066]
+    jp: 鬼の目にも涙。
+    en: Even the hard-hearted can be moved to tears.
+
+- word: 妖怪
+  reading: ようかい
+  jmdict: 1545300
+  senses: [1]
+  category: supernatural
+  note: A vast class of supernatural beings and spirits in Japanese folklore, including shapeshifters, ghosts, demons and tricksters. They can be mischievous, helpful or malevolent.
+  evidence:
+    - are a class of supernatural entities and spirits in Japanese folklore
+    - Yōkai are a vast range of beings, including shapeshifters, ghosts, demons, and tricksters. They can be mischievous, helpful, or malevolent
+  source: https://en.wikipedia.org/wiki/Yōkai
+  example:
+    tatoeba: [10587958, 10766743]
+    jp: 妖怪なんているわけないじゃないか。バカだな。
+    en: Of course there's no such thing as yokai. You're such an idiot.
+
+- word: 神
+  reading: かみ
+  jmdict: 1364440
+  senses: [1]
+  category: supernatural
+  note: The deities and spirits venerated in Shinto. Kami can be parts of the landscape, forces of nature, or the spirits of venerated dead people.
+  evidence:
+    - are the deities, divinities, spirits, and mythological, spiritual, or natural phenomena that are venerated in the traditional Shinto religion of Japan
+    - Kami can be elements of the landscape, forces of nature, beings, and the qualities that these beings express, as well as the spirits of venerated dead people.
+  source: https://en.wikipedia.org/wiki/Kami
+  example:
+    original: true
+    jp: この山には神が宿ると言われている。
+    en: It is said that a god dwells on this mountain.
+
+- word: 神社
+  reading: じんじゃ
+  jmdict: 1364670
+  senses: [1]
+  category: supernatural
+  note: A structure whose main purpose is to house, or "enshrine", one or more kami. The kami is enshrined in the main hall, the honden.
+  evidence:
+    - is a structure whose main purpose is to house ("enshrine") one or more kami, the deities of the Shinto religion
+    - The main hall (本殿, honden) is where a shrine's patron kami is or are enshrined.
+  source: https://en.wikipedia.org/wiki/Shinto_shrine
+  example:
+    tatoeba: [175020, 239448]
+    jp: 元日に神社へ参拝する日本人は多い。
+    en: On New Year's Day many Japanese go to the shrine to worship.
+
+- word: 鳥居
+  reading: とりい
+  jmdict: 1430280
+  senses: [1]
+  category: supernatural
+  note: A traditional gate at or within a Shinto shrine, marking the transition from the mundane to the sacred. A torii at the entrance is usually the simplest way to identify a shrine.
+  evidence:
+    - is a traditional Japanese gate most commonly found at the entrance of, or within, a Shinto shrine, where it symbolically marks the transition from the mundane to the sacred
+    - The presence of a torii at the entrance is usually the simplest way to identify a Shinto shrine
+  source: https://en.wikipedia.org/wiki/Torii
+  example:
+    tatoeba: [9392998, 10208916]
+    jp: 鳥居は大きいです。
+    en: The shrine gate is huge.
+
+- word: 寺
+  reading: てら
+  jmdict: 1315240
+  senses: [1]
+  category: supernatural
+  note: The Japanese word for a Buddhist temple. The same kanji is also read ji, so temple names often end in -dera or -ji.
+  evidence:
+    - The Japanese word for a Buddhist monastery is tera (寺) (kun reading), and the same kanji also has the pronunciation ji (on reading), so temple names frequently end in -dera (voiced) or -ji.
+  source: https://en.wikipedia.org/wiki/Buddhist_temples_in_Japan
+  example:
+    tatoeba: [10049610, 9233628]
+    jp: お寺はどこですか？
+    en: Where's the temple?
+
+- word: 巫女
+  reading: みこ
+  jmdict: 1604450
+  senses: [1]
+  category: supernatural
+  note: A young priestess, or shrine maiden, who works at a Shinto shrine; miko were once likely seen as shamans. Their traditional attire is red hakama and a white kosode.
+  evidence:
+    - or shrine maiden, is a young priestess who works at a Shinto shrine. Miko were once likely seen as shamans
+    - The traditional attire of a miko is a pair of red hakama
+    - a white kosode
+  source: https://en.wikipedia.org/wiki/Miko
+  example:
+    original: true
+    jp: 巫女が神社で舞を舞った。
+    en: The shrine maiden performed a dance at the shrine.
+
+- word: 神主
+  reading: かんぬし
+  jmdict: 1364690
+  senses: [1, 2]
+  category: supernatural
+  note: A common name for a Shinto priest, meaning "divine master (of ceremonies)". It originally meant only a shrine's highest-ranking priest.
+  evidence:
+    - they are also commonly referred to as kannushi (神主, "divine master (of ceremonies)")
+    - Kannushi originally referred only to the highest-ranking member of the clergy at a shrine
+  source: https://en.wikipedia.org/wiki/Shinto_priest
+  example:
+    original: true
+    jp: 神主がお祓いをした。
+    en: The Shinto priest performed a purification.
+
+- word: お祓い
+  reading: おはらい
+  jmdict: 1639240
+  senses: [1]
+  category: supernatural
+  note: A key theme in Shinto is avoiding kegare ("impurity") while ensuring harae ("purity"). Purification rites restore a person to spiritual health.
+  evidence:
+    - A key theme in Shinto is the avoidance of kegare ("pollution" or "impurity"), while ensuring harae ("purity").
+    - Rites of purification are performed to restore an individual to "spiritual" health
+  source: https://en.wikipedia.org/wiki/Shinto
+  example:
+    original: true
+    jp: 神社でお祓いを受けた。
+    en: I received a purification rite at the shrine.
+
+- word: おふだ
+  reading: おふだ
+  jmdict: 1693960
+  senses: [1]
+  category: supernatural
+  note: A talisman from a Shinto shrine or Buddhist temple, made of paper, wood, cloth or metal and believed to carry the power of the deity there. Some have a specific purpose, such as protection against misfortune.
+  evidence:
+    - is a talisman made out of various materials such as paper, wood, cloth or metal
+    - are considered to be imbued with the power of the deities (kami) or Buddhist figures revered therein
+    - such as protection against calamity or misfortune
+  source: https://en.wikipedia.org/wiki/Ofuda
+  example:
+    original: true
+    jp: 玄関にお札を貼った。
+    en: I put a talisman up by the front door.
+    form: お札
+
+- word: 陰陽師
+  reading: おんみょうじ
+  jmdict: 1681860
+  senses: [1]
+  category: supernatural
+  eras: [heian]
+  note: An official post in ancient Japan's Bureau of Onmyō, in charge of divination based on yin-yang and five-phases theory. Later the word also meant private practitioners of prayer and divination.
+  evidence:
+    - was one of the official positions belonging to the Bureau of Onmyō
+    - was assigned as a technical officer in charge of divination and geomorphology based on the theory of the yin-and-yang five phases
+    - the term was used to refer to those who performed prayers and divination in the private sector
+  source: https://en.wikipedia.org/wiki/Onmyōji
+  example:
+    original: true
+    jp: 陰陽師は星を見て占った。
+    en: The onmyōji told fortunes by reading the stars.
+
+- word: 式神
+  reading: しきがみ
+  jmdict: 2037150
+  senses: [1]
+  category: supernatural
+  note: A being from Onmyōdō tradition that an onmyōji can freely command, a symbol of his power. It has been associated with curses since the Heian period.
+  evidence:
+    - The belief of shikigami originates from Onmyōdō.
+    - shikigami is a symbol of onmyōji's power because onmyōji can freely use shikigami with magical powers
+    - It has been associated with "curses" since the 1000s of the Heian period
+  source: https://en.wikipedia.org/wiki/Shikigami
+  example:
+    original: true
+    jp: 陰陽師は式神を呼び出した。
+    en: The onmyōji summoned a shikigami.
+
+- word: 結界
+  reading: けっかい
+  jmdict: 2020220
+  senses: [1, 5]
+  category: supernatural
+  note: Literally "fastened-off world", an area barred off in esoteric Buddhism, often for training or purification.
+  evidence:
+    - Kekkai (結界, lit. 'Fastened-off World') – a restriction in access to a specific area, barred-off often for the purposes of training &/or purification in esoteric Buddhism
+  source: https://en.wikipedia.org/wiki/Glossary_of_Japanese_Buddhism
+  anime: Usually a spiritual or magical force field.
+  anime_source: https://en.wikipedia.org/wiki/Kekkai
+  anime_evidence:
+    - commonly used in fiction to refer to a spiritual or magical force field
+  example:
+    original: true
+    jp: 結界を張って妖怪を防いだ。
+    en: They put up a barrier to keep the yokai out.
+    form: 結界
+
+- word: 呪い
+  reading: のろい
+  jmdict: 1330100
+  senses: [1]
+  category: supernatural
+  note: One traditional Japanese curse, ushi no toki mairi, is performed between 1 and 3 AM by hammering nails into a shrine's sacred tree, in the modern image through a straw effigy of the victim.
+  evidence:
+    - refers to a traditional Japanese method of cursing a target, so called because it is conducted during the hours of the Ox (between 1 and 3 AM)
+    - hammers nails into the sacred tree (神木, shinboku) of a Shinto shrine
+    - In the common modern-day depiction, the nails are driven through a straw effigy of the victim
+  source: https://en.wikipedia.org/wiki/Ushi_no_toki_mairi
+  anime: In Jujutsu Kaisen, sorcerers fight Curses such as Ryomen Sukuna.
+  anime_source: https://en.wikipedia.org/wiki/Jujutsu_Kaisen
+  anime_evidence:
+    - to eliminate a powerful Curse named Ryomen Sukuna
+  example:
+    tatoeba: [212038, 49316]
+    jp: その家族には呪いがかけられているようだった。
+    en: The family seemed to be under a curse.
+
+- word: 祟り
+  reading: たたり
+  jmdict: 1570080
+  senses: [1]
+  category: supernatural
+  note: Vengeance by supernatural beings or forces. The spirit of Prince Sawara, who died in exile, was blamed for disasters such as famine and pestilence.
+  evidence:
+    - In common parlance, such vengeance exacted by supernatural beings or forces is termed tatari (祟り).
+    - famine and pestilence, as in the case of Prince Sawara's spirit embittered against his brother, the Emperor Kanmu
+    - Sawara was then exiled, and died by fasting.
+  source: https://en.wikipedia.org/wiki/Onryō
+  example:
+    tatoeba: [145943, 30212]
+    jp: 触らぬ神に祟りなし。
+    en: Let sleeping dogs lie.
+
+- word: 怨霊
+  reading: おんりょう
+  jmdict: 1176600
+  senses: [1]
+  category: supernatural
+  note: A vengeful ghost believed able to harm the living, kill enemies or even cause natural disasters to avenge wrongs suffered in life. Onryō are often depicted as wronged women.
+  evidence:
+    - are a type of ghost (yūrei) believed to be capable of causing harm in the world of the living, injuring or killing enemies, or even causing natural disasters
+    - to "redress" the wrongs they received while alive
+    - Onryō are often depicted as wronged women
+  source: https://en.wikipedia.org/wiki/Onryō
+  example:
+    original: true
+    jp: 怨霊が村を苦しめた。
+    en: A vengeful spirit tormented the village.
+
+- word: 幽霊
+  reading: ゆうれい
+  jmdict: 1540590
+  senses: [1]
+  category: supernatural
+  note: Japanese ghosts, from 幽 "faint, dim" and 霊 "soul, spirit". Like Western ghosts, they are thought to be spirits barred from a peaceful afterlife.
+  evidence:
+    - The name consists of two kanji, 幽 (yū), meaning "faint" or "dim" and 霊 (rei), meaning "soul" or "spirit".
+    - Like their Western counterparts, they are thought to be spirits barred from a peaceful afterlife.
+  source: https://en.wikipedia.org/wiki/Yūrei
+  example:
+    tatoeba: [4843464, 63212]
+    jp: 幽霊って信じる？
+    en: Do you believe in ghosts?
+
+- word: 物の怪
+  reading: もののけ
+  jmdict: 1502400
+  senses: [1]
+  category: supernatural
+  eras: [heian]
+  note: Spirits of classical literature and folk religion said to possess people, cause disease or even death. They often appear in Heian-period literature such as The Tale of Genji.
+  evidence:
+    - that were said to do things like possess individuals and make them suffer, cause disease, or even cause death
+    - Mononoke can be often seen in literature of the Heian period.
+    - in the 9th volume of the Genji Monogatari
+  source: https://en.wikipedia.org/wiki/Mononoke
+  example:
+    original: true
+    jp: 姫は物の怪に取り憑かれたという。
+    en: They say the princess was possessed by an evil spirit.
+
+- word: 化け物
+  reading: ばけもの
+  jmdict: 1601300
+  senses: [1]
+  category: supernatural
+  note: Literally "a thing that changes", a yōkai that has taken on a temporary transformation. Often translated "ghost", it primarily means a shapeshifted creature rather than a spirit of the dead.
+  evidence:
+    - Literally, the terms mean a thing that changes, referring to a state of transformation or shapeshifting.
+    - These words are often translated as "ghost", but primarily they refer to living things or supernatural beings who have taken on a temporary transformation, and these bakemono are distinct from the spirits of the dead.
+  source: https://en.wikipedia.org/wiki/Obake
+  example:
+    tatoeba: [75022, 328697]
+    jp: あの人は化け物のような力持ちだ。
+    en: That man's monstrously strong.
+
+- word: 狐
+  reading: きつね
+  jmdict: 1267340
+  senses: [1]
+  category: supernatural
+  note: In folklore, a fox spirit with the supernatural power to shapeshift or bewitch others. Long-lived foxes especially are credited with magical powers.
+  evidence:
+    - is a fox or fox spirit which possesses the supernatural ability to shapeshift or bewitch other life forms
+    - They are ascribed intelligence and magical or supernatural powers, especially with long-living foxes.
+  source: https://en.wikipedia.org/wiki/Kitsune
+  example:
+    tatoeba: [4298514, 4354010]
+    jp: あ、狐の嫁入りだ。
+    en: Oh, there is a sun shower.
+
+- word: 狐憑き
+  reading: きつねつき
+  jmdict: 1591320
+  senses: [1]
+  category: supernatural
+  note: Literally "the state of being possessed by a fox". Stories of fox possession are found all over Japan as part of its folk religion.
+  evidence:
+    - literally means "the state of being possessed by a fox"
+    - Stories of fox possession (kitsunetsuki) can be found in all lands of Japan, as part of its folk religion.
+  source: https://en.wikipedia.org/wiki/Kitsunetsuki
+  example:
+    original: true
+    jp: 昔は狐憑きが信じられていた。
+    en: In the old days, people believed in fox possession.
+
+- word: 天狗
+  reading: てんぐ
+  jmdict: 1438850
+  senses: [1, 2]
+  category: supernatural
+  note: Literally "heavenly dog", legendary creatures of Shinto belief, today pictured with a red face and long nose. They are associated with Shugendō and usually dressed as its followers, the yamabushi.
+  evidence:
+    - "lit. 'Heavenly Dog') are a type of legendary creature found in Shinto belief"
+    - a supernatural creature with a red face and long nose
+    - Tengu are associated with the ascetic practice of Shugendō, and they are usually depicted in the garb of its followers, the yamabushi.
+  source: https://en.wikipedia.org/wiki/Tengu
+  example:
+    tatoeba: [10115635, 264425]
+    jp: 天狗になるなよ。
+    en: Don't be overconfident.
+
+- word: 河童
+  reading: かっぱ
+  jmdict: 1193540
+  senses: [1]
+  category: supernatural
+  note: Literally "river-child", a water monster said to live in Japan's ponds and rivers, considered one of the three major yōkai. Early kappa were dangerous man-killers that drowned people.
+  evidence:
+    - the kappa (河童; "river-child") is a familiar type of water monster, considered one of three major yōkai. Kappa are said to be inhabiting the ponds and rivers of Japan.
+    - The kappa had been dangerous mankillers that drowned people
+  source: https://en.wikipedia.org/wiki/Kappa_(folklore)
+  example:
+    tatoeba: [186770, 40386]
+    jp: 河童の川流れ。
+    en: Every man has his faults.
+
+- word: 百鬼夜行
+  reading: ひゃっきやぎょう
+  jmdict: 1583380
+  senses: [1]
+  category: supernatural
+  note: The "Night Parade of One Hundred Demons", a parade of thousands of oni and yōkai said to march through the streets of Japan at night.
+  evidence:
+    - Hyakki Yagyō (百鬼夜行, "Night Parade of One Hundred Demons")
+    - it refers to a parade of thousands of supernatural creatures known as oni and yōkai that march through the streets of Japan at night
+  source: https://en.wikipedia.org/wiki/Hyakki_Yagyō
+  example:
+    original: true
+    jp: 夜道で百鬼夜行に出会った。
+    en: On the road at night, I came across the Night Parade of One Hundred Demons.
+
+- word: 地獄
+  reading: じごく
+  jmdict: 1421090
+  senses: [1, 3]
+  category: supernatural
+  note: The Buddhist hell realm, Naraka. A stay there is not eternal; a being remains only until its karma has run its course, then is reborn.
+  evidence:
+    - Jigoku/Naraku) is a term in Buddhist cosmology usually referred to in English as "hell" (or "hell realm")
+    - the length of a being's stay in a naraka is not eternal
+    - resides there for a finite period of time until that karma has achieved its full result
+  source: https://en.wikipedia.org/wiki/Naraka_in_Buddhism
+  example:
+    tatoeba: [8533869, 8533242]
+    jp: 地獄だった。
+    en: It was hell.
+
+- word: 僧兵
+  reading: そうへい
+  jmdict: 1398220
+  senses: [1]
+  category: supernatural
+  note: Buddhist warrior monks of classical and feudal Japan. At times they held so much power that the imperial and military governments had to work with them.
+  evidence:
+    - were Buddhist warrior monks of both classical and feudal Japan. At certain points in history, they held considerable power, obliging the imperial and military governments to collaborate.
+  source: https://en.wikipedia.org/wiki/Sōhei
+  example:
+    original: true
+    jp: 僧兵たちが寺を守った。
+    en: The warrior monks defended the temple.
+
+# ---------------------------------------------------------------------------
+# 6. HISTORICAL ERAS (時代)
+#    `dates` follow the English Wikipedia article. JMdict's own date ranges are
+#    stripped from the Meaning on these cards so a card never shows two
+#    different dates for the same era.
+# ---------------------------------------------------------------------------
+
+- word: 縄文時代
+  reading: じょうもんじだい
+  jmdict: 1825130
+  senses: [1]
+  category: eras
+  eras: [jomon]
+  dates: c. 14,000 – 300 BC
+  note: Japan was home to the Jōmon people, hunter-gatherers and early agriculturalists who shared a common culture. Jōmon means "straw-rope pattern", after the cord-marked pottery.
+  evidence:
+    - is the time between c. 14,000 and 300 BC, during which Japan was inhabited by the Jōmon people, a diverse hunter-gatherer and early agriculturalist population united by a common culture
+    - The name "cord-marked" was first applied by the American zoologist and orientalist Edward S. Morse
+    - translated "straw-rope pattern" into Japanese as Jōmon
+    - dogū (土偶, "earthenware figure")
+  key_terms:
+    - {word: 縄文, reading: じょうもん, jmdict: 1459850, gloss: straw-rope (cord) pattern}
+    - {word: 土偶, reading: どぐう, jmdict: 1623960, gloss: clay figurine}
+  source: https://en.wikipedia.org/wiki/Jōmon_period
+  example:
+    original: true
+    jp: 博物館で縄文時代の土器を見た。
+    en: I saw pottery from the Jōmon period at the museum.
+
+- word: 弥生時代
+  reading: やよいじだい
+  jmdict: 1537740
+  senses: [1]
+  category: eras
+  eras: [yayoi]
+  dates: c. 300 BC – AD 300 (some chronologies start it around the 10th–8th century BC)
+  note: After the hunter-gatherer Jōmon period, the Yayoi period brought the shift to an economy based on wet-rice agriculture.
+  evidence:
+    - c. 300 BC – AD 300
+    - Chronologically, it spans from around the 10th century BC or 9th–8th century BC to the mid-3rd century AD.
+    - Following the Jōmon period, which was characterized by a hunter-gatherer economy, the Yayoi period marked the transition to a productive economy based on wet-rice agriculture.
+  key_terms:
+    - {word: 稲作, reading: いなさく, jmdict: 1167870, gloss: rice cultivation}
+  source: https://en.wikipedia.org/wiki/Yayoi_period
+  example:
+    original: true
+    jp: 弥生時代に稲作が広まった。
+    en: Rice farming spread during the Yayoi period.
+
+- word: 古墳時代
+  reading: こふんじだい
+  jmdict: 1934690
+  senses: [1]
+  category: eras
+  eras: [kofun]
+  dates: c. 300 – 538
+  note: Named after kofun, the burial mounds of the era, and ending with the introduction of Buddhism in 538. It is Japan's earliest era of recorded history, but studies rely heavily on archaeology.
+  evidence:
+    - is an era in the history of Japan from about 300 to 538 AD, the date of the introduction of Buddhism in Japan
+    - This period is the earliest era of recorded history in Japan, but studies rely heavily on archaeology
+    - Kofun is Japanese for the type of tumuli dating from this era.
+    - haniwa (unglazed pottery figures) were often lined by the hundreds on the top of a kofun's circumference
+  key_terms:
+    - {word: 古墳, reading: こふん, jmdict: 1266100, gloss: ancient burial mound}
+    - {word: 埴輪, reading: はにわ, jmdict: 1788410, gloss: unglazed clay figures set on burial mounds}
+  source: https://en.wikipedia.org/wiki/Kofun_period
+  example:
+    original: true
+    jp: 古墳時代の埴輪が見つかった。
+    en: Haniwa from the Kofun period were found.
+
+- word: 飛鳥時代
+  reading: あすかじだい
+  jmdict: 1485550
+  senses: [1]
+  category: eras
+  eras: [asuka]
+  dates: 538 – 710
+  note: Named after the Asuka region south of modern Nara. The introduction of Buddhism and the use of the Chinese writing system to write Japanese marked a cultural change.
+  evidence:
+    - was a period in the history of Japan lasting from 538 to 710
+    - which is named after the Asuka region, about 25 km (16 mi) south of the modern city of Nara
+    - The introduction of Buddhism and the widespread adoption of Chinese writing system to write Japanese marked a cultural change in Japanese societies.
+  key_terms:
+    - {word: 仏教, reading: ぶっきょう, jmdict: 1501930, gloss: Buddhism}
+  source: https://en.wikipedia.org/wiki/Asuka_period
+  example:
+    original: true
+    jp: 飛鳥時代の寺を訪ねた。
+    en: I visited a temple from the Asuka period.
+
+- word: 奈良時代
+  reading: ならじだい
+  jmdict: 1457710
+  senses: [1]
+  category: eras
+  eras: [nara]
+  dates: 710 – 794
+  note: Empress Genmei established the capital at Heijō-kyō (present-day Nara). Apart from 740–745, it stayed the capital until Emperor Kanmu moved it in 784.
+  evidence:
+    - covers the years from 710 to 794
+    - Empress Genmei established the capital of Heijō-kyō (present-day Nara). Except for a five-year period (740–745), when the capital was briefly moved again, it remained the capital of Japanese civilization until Emperor Kanmu established a new capital, Nagaoka-kyō, in 784
+  key_terms:
+    - {word: 平城京, reading: へいじょうきょう, jmdict: 1507410, gloss: Heijō-kyō (the capital at Nara)}
+  source: https://en.wikipedia.org/wiki/Nara_period
+  example:
+    original: true
+    jp: 奈良時代の都は平城京だった。
+    en: The capital in the Nara period was Heijō-kyō.
+
+- word: 平安時代
+  reading: へいあんじだい
+  jmdict: 1506990
+  senses: [1]
+  category: eras
+  eras: [heian]
+  dates: 794 – 1185
+  note: It began when Emperor Kammu moved the capital to Heian-kyō (modern Kyoto); heian means "peace". The syllabaries katakana and hiragana emerged in this era.
+  evidence:
+    - running from 794 to 1185
+    - moved the capital of Japan to Heian-kyō (modern Kyoto). Heian (平安) means 'peace' in Japanese.
+    - Two syllabaries unique to Japan, katakana and hiragana, emerged during this time.
+  key_terms:
+    - {word: 平安京, reading: へいあんきょう, jmdict: 1506980, gloss: Heian-kyō (old Kyoto)}
+    - {word: 平仮名, reading: ひらがな, jmdict: 1507090, gloss: hiragana}
+  source: https://en.wikipedia.org/wiki/Heian_period
+  example:
+    original: true
+    jp: 平安時代の文学が好きです。
+    en: I like Heian-period literature.
+
+- word: 鎌倉時代
+  reading: かまくらじだい
+  jmdict: 1209120
+  senses: [1]
+  category: eras
+  eras: [kamakura]
+  dates: 1185 – 1333 (the start year is debated)
+  note: The era of the Kamakura shogunate, founded by the first shōgun Minamoto no Yoritomo after the Genpei War. It is known for the emergence of the samurai and of feudalism in Japan.
+  evidence:
+    - 1185–1333
+    - marks the governance by the Kamakura shogunate, officially established in 1192 in Kamakura by the first shōgun Minamoto no Yoritomo after the conclusion of the Genpei War
+    - The period is known for the emergence of the samurai, the warrior caste, and for the establishment of feudalism in Japan.
+    - There are various theories as to the year in which the Kamakura period and Kamakura shogunate began.
+  key_terms:
+    - {word: 鎌倉幕府, reading: かまくらばくふ, jmdict: 2206460, gloss: Kamakura shogunate}
+  source: https://en.wikipedia.org/wiki/Kamakura_period
+  example:
+    original: true
+    jp: 鎌倉時代に武士が力を持つようになった。
+    en: Warriors came to hold power in the Kamakura period.
+
+- word: 南北朝時代
+  reading: なんぼくちょうじだい
+  jmdict: 1792270
+  senses: [1]
+  category: eras
+  eras: [nanbokucho]
+  dates: 1336 – 1392
+  note: Two rival Imperial courts, the Northern and the Southern, each with its own claimant to the throne, fought during the early years of the Muromachi shogunate.
+  evidence:
+    - was a period in Japanese history between 1336 and 1392, during the formative years of the Muromachi (Ashikaga) shogunate
+    - two opposing Imperial courts and their respective claimants as Emperor were engaged in conflict
+  key_terms:
+    - {word: 南朝, reading: なんちょう, jmdict: 1460450, gloss: Southern Court}
+    - {word: 北朝, reading: ほくちょう, jmdict: 1521190, gloss: Northern Court}
+  source: https://en.wikipedia.org/wiki/Nanboku-chō_period
+  example:
+    original: true
+    jp: 南北朝時代には朝廷が二つあった。
+    en: In the Nanboku-chō period there were two imperial courts.
+
+- word: 室町時代
+  reading: むろまちじだい
+  jmdict: 2206430
+  senses: [1]
+  category: eras
+  eras: [muromachi]
+  dates: c. 1336 – 1573
+  note: The era of the Muromachi (Ashikaga) shogunate. The Ōnin War (1467–77) devastated Kyoto and effectively ended the shogunate's national authority.
+  evidence:
+    - is a division of Japanese history running from approximately 1336 to 1573
+    - The period marks the governance of the Muromachi or Ashikaga shogunate
+    - resulting finally in the Ōnin War (1467–77), which left Kyoto devastated and effectively ended the national authority of the bakufu
+  key_terms:
+    - {word: 室町幕府, reading: むろまちばくふ, jmdict: 2206470, gloss: Muromachi shogunate}
+  source: https://en.wikipedia.org/wiki/Muromachi_period
+  example:
+    original: true
+    jp: 室町時代について調べた。
+    en: I looked into the Muromachi period.
+
+- word: 戦国時代
+  reading: せんごくじだい
+  jmdict: 1390220
+  senses: [1]
+  category: eras
+  eras: [sengoku]
+  dates: 15th – 16th century (start and end dates vary by historian)
+  note: The "Warring States period", an age of almost continuous civil war and social upheaval. Events sometimes let common samurai rise to become sengoku daimyo.
+  evidence:
+    - "lit. 'Warring States period') was the period in Japanese history in which civil wars and social upheavals took place almost continuously in the 15th and 16th centuries"
+    - are generally chosen as the period's start date, but there are many competing historiographies for its end date
+    - events sometimes allowed common samurai to rise to the rank of sengoku daimyo
+  key_terms:
+    - {word: 戦国大名, reading: せんごくだいみょう, jmdict: 2048710, gloss: Sengoku-period daimyo}
+  source: https://en.wikipedia.org/wiki/Sengoku_period
+  example:
+    original: true
+    jp: 戦国時代が舞台のアニメを見た。
+    en: I watched an anime set in the Sengoku period.
+
+- word: 安土桃山時代
+  reading: あづちももやまじだい
+  jmdict: 1154180
+  senses: [1]
+  category: eras
+  eras: [azuchi_momoyama]
+  dates: 1568 – 1603
+  note: The final phase of the Sengoku period, also called the Oda–Toyotomi period. It began when Oda Nobunaga entered Kyoto in 1568, and his successor Toyotomi Hideyoshi completed the unification of Japan.
+  evidence:
+    - or Oda-Toyotomi period (織田・豊臣時代)
+    - was the final phase of the Sengoku period
+    - from 1568 to 1603
+    - In 1568, Oda Nobunaga entered Kyoto
+    - His successor Toyotomi Hideyoshi completed Nobunaga's campaign of unification
+  key_terms:
+    - {word: 天下統一, reading: てんかとういつ, jmdict: 2050570, gloss: unification of the country}
+  source: https://en.wikipedia.org/wiki/Azuchi–Momoyama_period
+  example:
+    original: true
+    jp: 安土桃山時代は短かった。
+    en: The Azuchi–Momoyama period was short.
+
+- word: 江戸時代
+  reading: えどじだい
+  jmdict: 1279890
+  senses: [1]
+  category: eras
+  eras: [edo]
+  dates: 1600 or 1603 – 1868
+  note: Also called the Tokugawa period, when Japan was ruled by the Tokugawa shogunate and some 300 regional daimyo. It was marked by long peace, urbanization, strict social order and isolationist foreign policy.
+  evidence:
+    - The Edo period, also known as the Tokugawa period, is the period between 1600 or 1603 and 1868 in the history of Japan, when the country was under the rule of the Tokugawa shogunate and some 300 regional daimyo
+    - the Edo period was characterized by prolonged peace and stability, urbanization and economic growth, strict social order, isolationist foreign policies
+  key_terms:
+    - {word: 徳川幕府, reading: とくがわばくふ, jmdict: 2206450, gloss: Tokugawa shogunate}
+    - {word: 大名, reading: だいみょう, jmdict: 1415080, gloss: feudal lord}
+  source: https://en.wikipedia.org/wiki/Edo_period
+  example:
+    tatoeba: [221253, 58576]
+    jp: この習慣は江戸時代に始まった。
+    en: This custom began in the Edo Period.
+
+- word: 幕末
+  reading: ばくまつ
+  jmdict: 1607460
+  senses: [1]
+  category: eras
+  eras: [bakumatsu]
+  dates: 1853 – 1867
+  note: '"End of the bakufu": the last years of the Edo period, when Japan, under foreign pressure, ended sakoku. The main divide was between the pro-imperial ishin shishi and shogunate forces such as the Shinsengumi.'
+  evidence:
+    - "'end of the bakufu') were the final years of the Edo period when the Tokugawa shogunate ended"
+    - Between 1853 and 1867, under foreign diplomatic and military pressure, Japan ended its isolationist foreign policy known as sakoku
+    - The major ideological-political divide during this period was between the pro-imperial nationalists called ishin shishi and the shogunate forces, which included the elite shinsengumi swordsmen.
+  key_terms:
+    - {word: 鎖国, reading: さこく, jmdict: 1291740, gloss: national isolation}
+    - {word: 新選組, reading: しんせんぐみ, jmdict: 2587860, gloss: Shinsengumi}
+  source: https://en.wikipedia.org/wiki/Bakumatsu
+  anime: Rurouni Kenshin's hero is a former Bakumatsu assassin known as Hitokiri Battōsai.
+  anime_source: https://en.wikipedia.org/wiki/Rurouni_Kenshin
+  anime_evidence:
+    - follows a former assassin of the Bakumatsu, known as Hitokiri Battosai
+  example:
+    original: true
+    jp: 幕末の日本は大きく変わった。
+    en: Japan changed greatly in the Bakumatsu period.
+
+- word: 明治時代
+  reading: めいじじだい
+  jmdict: 1532480
+  senses: [1]
+  category: eras
+  eras: [meiji]
+  dates: October 23, 1868 – July 30, 1912
+  note: Japan moved from an isolated feudal society to a modern, industrialized nation state and emerging great power, influenced by Western ideas.
+  evidence:
+    - was an era of Japanese history that extended from October 23, 1868, to July 30, 1912
+    - when the Japanese people moved from being an isolated feudal society at risk of colonization by Western imperial powers to the new paradigm of a modern, industrialized nation state and emergent great power, influenced by Western scientific, technological, philosophical, political, legal, and aesthetic ideas
+    - Key events | Meiji Restoration
+  key_terms:
+    - {word: 明治維新, reading: めいじいしん, jmdict: 1532470, gloss: Meiji Restoration}
+  source: https://en.wikipedia.org/wiki/Meiji_era
+  anime: Rurouni Kenshin's story begins in 1878, the 11th year of Meiji.
+  anime_source: https://en.wikipedia.org/wiki/Rurouni_Kenshin
+  anime_evidence:
+    - The story begins in 1878, the 11th year of the Meiji era in Japan
+  example:
+    tatoeba: [206742, 43990]
+    jp: その法律は明治時代に制定された。
+    en: The law was enacted in the Meiji era.
+
+- word: 大正時代
+  reading: たいしょうじだい
+  jmdict: 1414260
+  senses: [1]
+  category: eras
+  eras: [taisho]
+  dates: July 30, 1912 – December 25, 1926
+  note: The reign of Emperor Taishō, when political power shifted from the elder statesmen (genrō) to the Diet and democratic parties. It is known for the liberal movement called Taishō Democracy.
+  evidence:
+    - was a period in the history of Japan dating from July 30, 1912, to December 25, 1926, coinciding with the reign of Emperor Taishō
+    - The new emperor brought on the shift in political power from the old oligarchic group of elder statesmen (or genrō) to the Imperial Diet of Japan and the democratic parties.
+    - the era is considered the time of the liberal movement known as Taishō Democracy
+  key_terms:
+    - {word: 大正デモクラシー, reading: たいしょうデモクラシー, jmdict: 2261700, gloss: Taishō Democracy}
+  source: https://en.wikipedia.org/wiki/Taishō_era
+  anime: Demon Slayer is set in the Taishō era.
+  anime_source: https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba
+  anime_evidence:
+    - In Taishō era Japan, a secret organization known as the "Demon Slayer Corps" has waged a war against demons for centuries.
+  example:
+    original: true
+    jp: 祖母は大正時代に生まれた。
+    en: My grandmother was born in the Taishō era.
+
+- word: 昭和時代
+  reading: しょうわじだい
+  jmdict: 1349830
+  senses: [1]
+  category: eras
+  eras: [showa]
+  dates: December 25, 1926 – January 7, 1989
+  note: The reign of Emperor Shōwa (Hirohito), longer than that of any earlier Japanese emperor. The postwar Shōwa period was marked by the Japanese economic miracle.
+  evidence:
+    - corresponding to the reign of Emperor Shōwa (Hirohito) from December 25, 1926, until his death on January 7, 1989
+    - The Shōwa era was longer than the reign of any previous Japanese emperor.
+    - The postwar Shōwa period was characterized by the Japanese economic miracle.
+  key_terms:
+    - {word: 高度経済成長, reading: こうどけいざいせいちょう, jmdict: 2143830, gloss: rapid economic growth}
+  source: https://en.wikipedia.org/wiki/Shōwa_era
+  example:
+    tatoeba: [542806, 542812]
+    jp: 僕は昭和生まれです。
+    en: I was born during the Showa era.
+    form: 昭和
+
+- word: 平成時代
+  reading: へいせいじだい
+  jmdict: 1507480
+  senses: [1]
+  category: eras
+  eras: [heisei]
+  dates: 8 January 1989 – 30 April 2019
+  note: The reign of Emperor Akihito, which ended with his abdication. Japan's "bubble economy" ended early in the era and was followed by the "Lost Decade" of stagnation.
+  evidence:
+    - corresponding to the reign of Emperor Akihito from 8 January 1989 until his abdication on 30 April 2019
+    - By 1992, it had fallen to 15,000, signifying the end of Japan's famed "bubble economy". Subsequently, Japan experienced the "Lost Decade"
+  key_terms:
+    - {word: バブル経済, reading: バブルけいざい, jmdict: 1960250, gloss: bubble economy}
+  source: https://en.wikipedia.org/wiki/Heisei_era
+  example:
+    tatoeba: [531347, 531348]
+    jp: 昭和の次は平成です。
+    en: Heisei is next after the Showa era.
+    form: 平成
+
+- word: 令和時代
+  reading: れいわじだい
+  jmdict: 2850999
+  senses: [1]
+  category: eras
+  eras: [reiwa]
+  dates: 1 May 2019 – present
+  note: The current era, the reign of Emperor Naruhito. Its kanji come from the Man'yōshū, an eighth-century anthology of waka poetry.
+  evidence:
+    - 1 May 2019 – present
+    - Emperor Naruhito of the Reiwa era
+    - The kanji characters for Reiwa are derived from the Man'yōshū, an eighth-century (Nara period) anthology of waka poetry.
+  key_terms:
+    - {word: 万葉集, reading: まんようしゅう, jmdict: 1526550, gloss: Man'yōshū (poetry anthology)}
+  source: https://en.wikipedia.org/wiki/Reiwa_era
+  example:
+    tatoeba: [9857011, 9990872]
+    jp: この証明書は令和5年末まで有効です。
+    en: This certificate is valid until the end of 2023.
+    form: 令和
+
+# ---------------------------------------------------------------------------
+# Additional cards (kept at the end of the file; the build groups by category)
+# ---------------------------------------------------------------------------
+
+- word: でござる
+  reading: でござる
+  jmdict: 2082460
+  senses: [1]
+  category: speech
+  note: ござる (gozaru) is the honorific counterpart of ある, "to be". It survives today in でございます (de gozaimasu), the very polite formal way to say "is".
+  evidence:
+    - "be (inanimate)1 | ある (aru) | あります (arimasu) | | ござる (gozaru)"
+    - "very polite formal | これは本だ kore wa hon da."
+    - これは本でございます kore wa hon de gozaimasu.
+  source: https://en.wikipedia.org/wiki/Honorific_speech_in_Japanese
+  anime: A stock speech marker for samurai and ninja characters.
+  example:
+    tatoeba: [347296, 413821]
+    jp: これはなんでござるか。
+    en: What's this?
+
+- word: じゃ
+  reading: じゃ
+  jmdict: 2851029
+  senses: [1]
+  category: speech
+  note: 'This copula is a classic piece of yakuwarigo ("role language"): a style used in fiction to signal age, gender or class, usually partly or entirely distinct from how such people really speak.'
+  evidence:
+    - is a style of language, often used in works of fiction, that conveys certain traits about its speaker such as age, gender, and class
+    - Although highly recognisable, it is usually partially or entirely distinct from the real life language typical of the kind of people it is used to represent.
+  source: https://en.wikipedia.org/wiki/Yakuwarigo
+  anime: '"Sō ja" marks a speaker as a samurai or an old man.'
+  anime_source: https://en.wikipedia.org/wiki/Yakuwarigo
+  anime_evidence:
+    - "sō ja, sessha ga zonjite oru: samurai"
+    - "sō ja, washi ga shitte oru: elder doctor"
+  example:
+    original: true
+    jp: わしは何も知らんのじゃ。
+    en: I don't know anything.
+
+- word: ぞ
+  reading: ぞ
+  jmdict: 2029130
+  senses: [1]
+  category: speech
+  note: A sentence-final particle generally considered male speech, like ze and sa. Its masculine feel comes from its stronger assertive force.
+  evidence:
+    - Sentence-final particles that are generally considered within the realm of male speech are zo, ze and sa.
+    - The perceived masculinity of these particles comes from the stronger level of assertive force
+  source: https://en.wikipedia.org/wiki/Gender_differences_in_Japanese
+  example:
+    tatoeba: [78559, 325156]
+    jp: 頼んだぞ。
+    en: I'm depending on you.
+
+- word: 申す
+  reading: もうす
+  jmdict: 1363090
+  senses: [1]
+  category: speech
+  note: The humble (kenjōgo) verb for "say", used to lower yourself before the listener. The respectful verb for someone else saying something is おっしゃる (ossharu).
+  evidence:
+    - "| respectful (sonkeigo) | humble (kenjōgo) |"
+    - kenjōgo (whose purpose is to raise up the recipient of a polite action by lowering the speaker)
+    - "| say | 言う (iu) | 言います (iimasu) | おっしゃる (ossharu) | 申し上げる (mōshi-ageru) 申す (mōsu)"
+  source: https://en.wikipedia.org/wiki/Honorific_speech_in_Japanese
+  example:
+    tatoeba: [2796257, 2283732]
+    jp: トムと申します。
+    en: I'm Tom.
+    form: 申し
+
+- word: 参る
+  reading: まいる
+  jmdict: 1302070
+  senses: [1, 2]
+  category: speech
+  note: The humble verb for "go" or "come" (伺う is used for going to a respected place). Politeness rises from 行く to 行きます to 参ります.
+  evidence:
+    - 伺（うかが）う (ukagau; to respectful location) 参（まい）る (mairu; otherwise)
+    - the politeness sequence (using "go" as an example) being 行く, 行きます, 参ります (iku, ikimasu, mairimasu)
+  source: https://en.wikipedia.org/wiki/Honorific_speech_in_Japanese
+  anime: Swordsmen shout 参る！ ("Here I come!") before attacking, and 参った means "I give up".
+  example:
+    original: true
+    jp: では、参るぞ！
+    en: Now, here I come!
+
+- word: あっし
+  reading: あっし
+  jmdict: 2079310
+  senses: [1]
+  category: speech
+  eras: [edo]
+  note: A slang version of watashi ("I") used by men, dating from the Edo period.
+  evidence:
+    - "| あっし | 私 | I | | males | Slang version of watashi. From the Edo period."
+  source: https://en.wikipedia.org/wiki/Pronouns_in_Japanese
+  example:
+    original: true
+    jp: あっしには関係ねえことでさあ。
+    en: That's got nothing to do with me.
+
+- word: 一揆
+  reading: いっき
+  jmdict: 1167500
+  senses: [1]
+  category: society
+  eras: [muromachi, sengoku]
+  note: An uprising or league. The Kaga ikki, called "The Peasants' Kingdom", was a confederacy that emerged in Kaga Province in the late 15th and early 16th centuries, part of the Ikkō-ikki movement of farmers, monks, priests and peasant warriors.
+  evidence:
+    - The Kaga ikki, also known as The Peasants' Kingdom, was a theocratic feudal confederacy that emerged in Kaga Province (present-day southern Ishikawa Prefecture), Japan, during the late 15th and early 16th centuries.
+    - The Kaga ikki was a faction of the Ikkō-ikki, a gathering of peasant farmers, monks, priests, and jizamurai (upper-ranking peasant warriors)
+    - literally "Ikkō-shū riots" or "Ikkō-shū league"
+  source: https://en.wikipedia.org/wiki/Kaga_ikki
+  example:
+    original: true
+    jp: 農民たちが一揆を起こした。
+    en: The peasants rose in revolt.
+
+- word: 御家人
+  reading: ごけにん
+  jmdict: 1694460
+  senses: [1, 2]
+  category: people
+  note: A vassal of the Kamakura and Muromachi shogunates. In the Edo period the term meant a direct vassal of the shogun who did not have the right to an audience with him.
+  evidence:
+    - was initially a vassal of the shogunate of the Kamakura and the Muromachi periods
+    - During the successive Edo period, the term finally came to indicate a direct vassal of the shōgun
+    - meaning that they did not have the right to an audience with the shōgun
+  source: https://en.wikipedia.org/wiki/Gokenin
+  example:
+    original: true
+    jp: 彼は貧しい御家人だった。
+    en: He was a poor retainer of the shogun.
+
+- word: 陰陽道
+  reading: おんみょうどう
+  jmdict: 1170530
+  senses: [1]
+  category: supernatural
+  note: A technique that uses astronomy and calendars to divine good fortune in dates, times and directions, based on yin-yang and five-elements philosophy. The Taiho Code of 701 created posts for its practitioners, the onmyōji, at the Imperial Court.
+  evidence:
+    - is a technique that uses knowledge of astronomy and calendars to divine good fortune in terms of date, time, direction and general personal affairs, originating from the philosophy of the yin-yang and the five elements
+    - In 701, the Taiho Code established the departments and posts of onmyōji who practiced Onmyōdō in the Imperial Court
+  source: https://en.wikipedia.org/wiki/Onmyōdō
+  example:
+    original: true
+    jp: 陰陽道では方角が大切にされた。
+    en: In Onmyōdō, directions were considered important.
+
+- word: 征夷大将軍
+  reading: せいいたいしょうぐん
+  jmdict: 1656970
+  senses: [1, 2]
+  category: people
+  note: The shogun's official title, literally "Commander-in-Chief of expelling the Barbarians". It was held by the military rulers of Japan for most of the period from 1185 to 1868.
+  evidence:
+    - officially sei-i taishōgun
+    - "lit. 'Commander-in-Chief of expelling the Barbarians'), was the title of the military rulers of Japan during most of the period spanning from 1185 to 1868"
+  source: https://en.wikipedia.org/wiki/Shogun
+  example:
+    original: true
+    jp: 家康は征夷大将軍に任じられた。
+    en: Ieyasu was appointed shogun.
+
+- word: 執権
+  reading: しっけん
+  jmdict: 1319620
+  senses: [1]
+  category: people
+  eras: [kamakura]
+  note: Regent to the shogun. In parts of the Kamakura period the shoguns were only figureheads, and real power lay with the shikken of the Hōjō clan.
+  evidence:
+    - except during parts of the Kamakura period and Sengoku period when the shoguns themselves were figureheads, with real power in the hands of the shikken (執権) of the Hōjō clan
+  source: https://en.wikipedia.org/wiki/Shogun
+  example:
+    original: true
+    jp: 北条氏が執権として政治を動かした。
+    en: The Hōjō clan ran the government as shogunal regents.
+
+- word: 摂政
+  reading: せっしょう
+  jmdict: 1385730
+  senses: [1]
+  category: people
+  note: A regent who acted for a child emperor before he came of age, or for an empress regnant. Together with the Kampaku, the two titles were called sekkan.
+  evidence:
+    - the Sesshō (摂政) was a regent who was named to act on behalf of either a child emperor before his coming of age, or an empress regnant
+    - The two titles were collectively known as sekkan (摂関)
+  source: https://en.wikipedia.org/wiki/Sesshō_and_Kampaku
+  example:
+    original: true
+    jp: 幼い天皇に代わって摂政が政治を行った。
+    en: A regent governed on behalf of the young emperor.
+
+- word: 太閤
+  reading: たいこう
+  jmdict: 1890530
+  senses: [1]
+  category: people
+  eras: [azuchi_momoyama]
+  note: The title of a retired Kampaku. It came to commonly refer to Toyotomi Hideyoshi.
+  evidence:
+    - A retired Kampaku was called Taikō (太閤), which came to commonly refer to Toyotomi Hideyoshi.
+  source: https://en.wikipedia.org/wiki/Sesshō_and_Kampaku
+  example:
+    original: true
+    jp: 太閤と呼ばれたのは秀吉だ。
+    en: It was Hideyoshi who was called the Taikō.
+
+- word: 陛下
+  reading: へいか
+  jmdict: 1508740
+  senses: [1]
+  category: people
+  note: Literally "below the steps [of the throne]", the most formal style in Japan, reserved for the Emperor, Empress, Empress Dowager or Grand Empress Dowager. It is also used for foreign monarchs.
+  evidence:
+    - Heika (陛下), lit. "below the steps [of the throne]", an equivalent to "Majesty", is the most formal style of nobility in Japan, and is reserved only for the Emperor, Empress, Empress Dowager or Grand Empress Dowager.
+    - The use of Heika is also customarily used when referring to foreign monarchs in Japanese
+  source: https://en.wikipedia.org/wiki/Japanese_honorifics
+  example:
+    tatoeba: [569242, 569233]
+    jp: 天皇陛下万歳！
+    en: Long live the Emperor!
+
+- word: 殿下
+  reading: でんか
+  jmdict: 1442520
+  senses: [1]
+  category: people
+  note: The style for members of the Imperial Family who are not styled heika (陛下), equivalent to "Imperial Highness".
+  evidence:
+    - All other members of the Imperial Family are styled Denka (殿下), the equivalent of "Imperial Highness".
+  source: https://en.wikipedia.org/wiki/Japanese_honorifics
+  example:
+    tatoeba: [76637, 327083]
+    jp: そのオペラにはおそれ多くも皇太子殿下ご夫妻が足を運ばれた。
+    en: The opera was graced with the august presence of the Crown Prince and Princess.
+
+- word: 遊女
+  reading: ゆうじょ
+  jmdict: 1542260
+  senses: [1]
+  category: people
+  note: Literally "woman of pleasure", the general term for prostitutes in Japanese history. The highest-ranking courtesans, the oiran, were considered above them.
+  evidence:
+    - who were considered to be above common prostitutes (known as yūjo (遊女, lit. 'woman of pleasure'))
+  source: https://en.wikipedia.org/wiki/Oiran
+  example:
+    original: true
+    jp: 遊女たちは遊郭で暮らしていた。
+    en: The courtesans lived in the pleasure quarter.
+
+- word: 本能寺の変
+  reading: ほんのうじのへん
+  jmdict: 2598050
+  senses: [1]
+  category: society
+  eras: [azuchi_momoyama]
+  note: The 1582 incident in which Oda Nobunaga was forced to commit suicide. His successor Toyotomi Hideyoshi went on to complete the unification of Japan.
+  evidence:
+    - Nobunaga was forced to commit suicide in the Honnō-ji Incident in 1582. His successor Toyotomi Hideyoshi completed Nobunaga's campaign of unification
+  source: https://en.wikipedia.org/wiki/Azuchi–Momoyama_period
+  example:
+    original: true
+    jp: 本能寺の変で信長は命を落とした。
+    en: Nobunaga lost his life in the Honnō-ji Incident.
+
+- word: 刀狩
+  reading: かたながり
+  jmdict: 2831034
+  senses: [1]
+  category: society
+  eras: [azuchi_momoyama]
+  note: In 1588 Toyotomi Hideyoshi ordered a sword hunt, a nationwide confiscation of weapons, to try to prevent further insurrection.
+  evidence:
+    - In 1588, Hideyoshi ordered the sword hunt, a nationwide confiscation of weapons, to try to prevent further insurrection.
+  source: https://en.wikipedia.org/wiki/Gekokujō
+  example:
+    original: true
+    jp: 秀吉は刀狩を命じた。
+    en: Hideyoshi ordered a sword hunt.
+
+- word: 関ヶ原の戦い
+  reading: せきがはらのたたかい
+  jmdict: 2437960
+  senses: [1]
+  category: society
+  eras: [edo]
+  note: In 1600 Tokugawa Ieyasu won this battle and established hegemony over most of Japan. In 1603 the Emperor gave him the title of shogun.
+  evidence:
+    - In 1600, Tokugawa Ieyasu prevailed at the Battle of Sekigahara and established hegemony over most of Japan, and in 1603 was given the title shogun by Emperor Go-Yōzei.
+  source: https://en.wikipedia.org/wiki/Edo_period
+  example:
+    original: true
+    jp: 関ヶ原の戦いは1600年に起きた。
+    en: The Battle of Sekigahara took place in 1600.

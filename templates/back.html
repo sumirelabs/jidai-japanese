@@ -1,0 +1,29 @@
+<div class="jidai" lang="ja">
+  <div class="cat">{{Category}}{{#Era}} · <span class="era">{{Era}}</span>{{/Era}}</div>
+  <div class="word reading">{{furigana:Reading}}</div>
+  <div class="kana">{{kana:Reading}}</div>
+  <div class="meaning" lang="en">{{Meaning}}</div>
+
+  <div class="section history" lang="en">
+    <div class="label">History</div>
+    <div class="body">{{HistoryNote}}</div>
+  </div>
+
+  {{#AnimeNote}}
+  <div class="section anime" lang="en">
+    <div class="label">In anime <span class="usage">usage, not history</span></div>
+    <div class="body">{{AnimeNote}}</div>
+  </div>
+  {{/AnimeNote}}
+
+  {{#ExampleJP}}
+  <div class="section example">
+    <div class="label" lang="en">Example</div>
+    <div class="jp">{{ExampleJP}}</div>
+    <div class="en" lang="en">{{ExampleEN}}</div>
+    <div class="exsrc" lang="en">{{ExampleSource}}</div>
+  </div>
+  {{/ExampleJP}}
+
+  <div class="source" lang="en">{{SourceURL}}</div>
+</div>
