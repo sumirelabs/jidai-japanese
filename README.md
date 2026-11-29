@@ -19,7 +19,7 @@ Learners who already know kana and some basic Japanese, watch historical or fant
 ## What's on a card
 
 * **Front:** the word only (no furigana).
-* **Back:** reading with furigana, meaning, a 1–2 sentence **History** note (on history/culture cards), an optional **In anime** line, an example sentence, and a link to the source article.
+* **Back:** the word with per-kanji furigana (from JmdictFurigana), meaning, a 1–2 sentence **History** note (on history/culture cards), an optional **In anime** line, an example sentence, and a link to the source article.
 
 The **In anime** line is about *usage*, not history. It flags places where anime convention differs from the historical record, for example ninja shown as assassins, or 〜でござる as a "samurai voice".
 
@@ -65,7 +65,7 @@ Please [open an issue](https://github.com/sumirelabs/jidai-japanese/issues/new) 
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt   # Windows: .venv\Scripts\pip
-python scripts/fetch_sources.py     # downloads JMdict, Tatoeba exports and the cited Wikipedia articles into cache/
+python scripts/fetch_sources.py     # downloads JMdict, JmdictFurigana, Tatoeba exports and the cited Wikipedia articles into cache/
 python scripts/build.py             # validates, then writes dist/Jidai-Japanese.apkg and REVIEW.md
 python scripts/validate.py          # validation only
 python scripts/render_previews.py   # optional: docs/images/*.png (needs Chrome or Edge)
@@ -81,6 +81,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## Credits
 
 * **JMdict**: Electronic Dictionary Research and Development Group (EDRDG), CC BY-SA 4.0. Used in conformity with the [EDRDG licence](https://www.edrdg.org/edrdg/licence.html).
+* **JmdictFurigana**: [Doublevil/JmdictFurigana](https://github.com/Doublevil/JmdictFurigana), per-kanji furigana, distributed under the same licence as JMdict (CC BY-SA). Release 2.3.1+2026-11-25.
 * **Wikipedia**: English Wikipedia contributors, CC BY-SA 4.0. Every source article and revision is listed in REVIEW.md.
 * **Tatoeba**: Tatoeba contributors, CC BY 2.0 FR. Sentence IDs are on each card.
 * Built with [genanki](https://github.com/kerrickstaley/genanki).

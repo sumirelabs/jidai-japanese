@@ -22,6 +22,12 @@ THIRD-PARTY MATERIAL AND ATTRIBUTION
    https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project
    Licence: CC BY-SA 4.0. The JMdict version used is recorded in REVIEW.md.
 
+1a. JmdictFurigana (per-kanji furigana)
+   Furigana alignment for headwords comes from JmdictFurigana by Doublevil,
+   which is derived from JMdict and distributed under the same licence
+   (CC BY-SA). https://github.com/Doublevil/JmdictFurigana
+   Release used: 2.3.1+2026-11-25.
+
 2. Wikipedia (history notes)
    Each history note is a short paraphrase of the English Wikipedia article
    linked on that card, by Wikipedia contributors. The exact revision used

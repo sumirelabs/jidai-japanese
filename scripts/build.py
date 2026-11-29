@@ -19,7 +19,7 @@ from common import (CATEGORIES, ERAS, ROOT, esc, furigana, jmdict, load_cards,
                     meaning_html, meaning_plain, wiki_record)
 from validate import validate
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 DECK_NAME = "Jidai Japanese: Historical & Samurai Vocabulary"
 DECK_ID = 1912874230          # never change: keeps the deck identity for updates
 MODEL_ID = 1912874231         # never change: keeps the note type identity
@@ -73,12 +73,14 @@ def history_html(card: dict, jd: dict) -> str:
 
 
 def source_html(card: dict) -> str:
-    if not card.get("source"):
-        return "Dictionary: JMdict/EDRDG"
-    rec = wiki_record(card["source"])
-    title = rec["title"] if rec else card["source"]
-    return (f'Source: <a href="{html.escape(card["source"])}">Wikipedia: {esc(title)}</a>'
-            f' (CC BY-SA 4.0) · Dictionary: JMdict/EDRDG')
+    items = []
+    if card.get("source"):
+        rec = wiki_record(card["source"])
+        title = rec["title"] if rec else card["source"]
+        items.append(f'Source: <a href="{html.escape(card["source"])}">Wikipedia: {esc(title)}</a>')
+        items.append("CC BY-SA 4.0")
+    items.append("Dictionary: JMdict/EDRDG")
+    return " · ".join(f'<span class="src-item">{i}</span>' for i in items)
 
 
 def fields_for(card: dict, jd: dict) -> list[str]:

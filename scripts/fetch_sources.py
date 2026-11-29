@@ -1,6 +1,7 @@
 """Download / refresh all external sources into cache/ (git-ignored).
 
   * JMdict_e.gz            (EDRDG, CC BY-SA 4.0)
+  * JmdictFurigana.json    (per-kanji furigana, same licence as JMdict)
   * Tatoeba jpn/eng exports (CC BY 2.0 FR)
   * English Wikipedia plaintext for every SourceURL in data/cards.yaml
     (stored with its revision id so evidence quotes can be re-checked)
@@ -34,6 +35,8 @@ DOWNLOADS = {
     CACHE / "tatoeba" / "jpn_sentences.tsv.bz2": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences.tsv.bz2",
     CACHE / "tatoeba" / "eng_sentences.tsv.bz2": "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2",
     CACHE / "tatoeba" / "jpn-eng_links.tsv.bz2": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn-eng_links.tsv.bz2",
+    # JmdictFurigana (Doublevil), pinned release; same licence as JMdict (CC BY-SA)
+    CACHE / "jmdictfurigana" / "JmdictFurigana.json": "https://github.com/Doublevil/JmdictFurigana/releases/download/2.3.1%2B2026-11-25/JmdictFurigana.json",
 }
 
 
@@ -157,7 +160,8 @@ def main() -> None:
         titles = args.titles
     else:
         cards = yaml.safe_load((ROOT / "data" / "cards.yaml").read_text(encoding="utf-8"))
-        titles = sorted({title_from_url(c["source"]) for c in cards})
+        urls = {c[k] for c in cards for k in ("source", "anime_source") if c.get(k)}
+        titles = sorted({title_from_url(u) for u in urls})
     missing = []
     for t in titles:
         if wiki_path(t).exists() and not args.refresh:

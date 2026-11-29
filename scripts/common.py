@@ -86,9 +86,10 @@ def meaning_html(entry: dict, senses: list[int], strip_dates: bool = False) -> s
     parts = []
     for n in senses:
         s = entry["senses"][n - 1]
-        gloss = "; ".join(s["gloss"])
+        glosses = s["gloss"]
         if strip_dates:
-            gloss = re.sub(r"\s*\([^)]*\d[^)]*\)", "", gloss)
+            glosses = [re.sub(r"\s*\([^)]*\d[^)]*\)", "", g) for g in glosses]
+        gloss = "; ".join(dedupe_glosses(glosses))
         labels = [TAG_LABELS[t] for t in s["misc"] if t in TAG_LABELS]
         info = "; ".join(s["info"])
         html = _esc(gloss)
@@ -102,11 +103,74 @@ def meaning_html(entry: dict, senses: list[int], strip_dates: bool = False) -> s
     return "<ol>" + "".join(f"<li>{p}</li>" for p in parts) + "</ol>"
 
 
+def _strip_marks(s: str) -> str:
+    return "".join(ch for ch in unicodedata.normalize("NFD", s) if unicodedata.category(ch) != "Mn")
+
+
+def dedupe_glosses(glosses: list[str]) -> list[str]:
+    """Drop glosses that differ only by diacritics ("Showa period" vs
+    "Shōwa period"), keeping the spelling with macrons."""
+    out: list[str] = []
+    for g in glosses:
+        key = _strip_marks(g).lower()
+        for i, kept in enumerate(out):
+            if _strip_marks(kept).lower() == key:
+                if g != _strip_marks(g) and kept == _strip_marks(kept):
+                    out[i] = g  # prefer the macron spelling
+                break
+        else:
+            out.append(g)
+    return out
+
+
 def meaning_plain(entry: dict, senses: list[int], strip_dates: bool = False) -> str:
     return re.sub(r"<[^>]+>", " ", meaning_html(entry, senses, strip_dates)).replace("  ", " ").strip()
 
 
+FURIGANA_JSON = ROOT / "cache" / "jmdictfurigana" / "JmdictFurigana.json"
+_FURI: dict | None = None
+
+
+def _furi_index() -> dict:
+    global _FURI
+    if _FURI is None:
+        if not FURIGANA_JSON.exists():
+            raise SystemExit(f"JmdictFurigana not found at {FURIGANA_JSON}. Run: python scripts/fetch_sources.py")
+        data = json.loads(FURIGANA_JSON.read_text(encoding="utf-8-sig"))
+        _FURI = {(d["text"], d["reading"]): d["furigana"] for d in data}
+    return _FURI
+
+
+def furigana_source(word: str, reading: str) -> str:
+    """'jmdictfurigana', 'kana' (no kanji) or 'fallback' (whole-run ruby)."""
+    if word == reading or not re.search(r"[一-鿿々]", word):
+        return "kana"
+    return "jmdictfurigana" if (word, reading) in _furi_index() else "fallback"
+
+
 def furigana(word: str, reading: str) -> str:
+    """Anki furigana syntax. Per-kanji readings from JmdictFurigana when the
+    (word, reading) pair is in the dataset, otherwise furigana_fallback()."""
+    segs = _furi_index().get((word, reading))
+    if segs is None or furigana_source(word, reading) == "kana":
+        return furigana_fallback(word, reading)
+    out = []
+    for seg in segs:
+        if seg.get("rt"):
+            out.append(f" {seg['ruby']}[{seg['rt']}]")  # leading space = Anki ruby separator
+        else:
+            out.append(seg["ruby"])
+    result = "".join(out).strip()
+    if kana_of(result) != reading:  # sanity check: never emit a wrong reading
+        return furigana_fallback(word, reading)
+    return result
+
+
+def kana_of(anki_furigana: str) -> str:
+    return re.sub(r" ?([^ \[]+?)\[(.+?)\]", r"\2", anki_furigana).replace(" ", "")
+
+
+def furigana_fallback(word: str, reading: str) -> str:
     """Anki furigana syntax, aligned so okurigana stays outside the ruby.
 
     果たし合い + はたしあい -> 果[は]たし 合[あ]い

@@ -44,8 +44,14 @@
     "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "MS Mincho", serif;
   font-size: 56px; line-height: 1.25; margin: 18px 0 6px; font-weight: 600;
 }
-.reading ruby rt { font-size: 0.36em; color: var(--accent); font-weight: 400; }
-.kana { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+.reading { margin-bottom: 14px; }
+/* Ruby: centred over its base, never stretched/letter-spaced across a
+   whole-word base (Chromium/AnkiDroid default is space-around). */
+.jidai ruby { ruby-align: center; letter-spacing: 0; }
+.jidai ruby rt {
+  font-size: 0.36em; color: var(--accent); font-weight: 400;
+  ruby-align: center; letter-spacing: 0; text-align: center;
+}
 .meaning { font-size: 19px; margin: 4px auto 16px; max-width: 30em; }
 .meaning ol { text-align: left; display: inline-block; margin: 0; padding-left: 1.4em; }
 .meaning .tags {
@@ -78,8 +84,10 @@
 .exsrc a, .source a { color: var(--link); }
 .source {
   margin-top: 10px; font-size: 11px; color: var(--muted);
-  border-top: 1px solid var(--rule); padding-top: 8px; word-break: break-all;
+  border-top: 1px solid var(--rule); padding-top: 8px;
 }
+/* Each attribution item stays on one line; wrapping only happens between items. */
+.source .src-item { white-space: nowrap; display: inline-block; }
 @media (max-width: 420px) {
   .word { font-size: 46px; }
   .jidai { padding: 16px 12px; }

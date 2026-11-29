@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 (2026-11-29)
+
+* **Per-kanji furigana** from [JmdictFurigana](https://github.com/Doublevil/JmdictFurigana) (release 2.3.1+2026-11-25, same licence as JMdict, CC BY-SA; attribution added to README and LICENSE), e.g. 昭[しょう]和[わ]時[じ]代[だい]. 170 of 186 cards use the dataset. Jukujikun words such as 花魁, 太刀 and 巫女 correctly keep one ruby over the whole word. Five words not in the dataset with this reading fall back to whole-word ruby: 陰陽師, 陰陽道, 奈良時代, 安土桃山時代, 曲者. All ruby is now centred (`ruby-align: center`, no letter-spacing) instead of stretched across the word.
+* Back of card: removed the grey reading line under the word, because the ruby already shows the reading.
+* Meanings: glosses that differ only by macrons are merged, keeping the macron spelling ("Shōwa period; Showa period" → "Shōwa period"). On era cards, JMdict's dates are now stripped before this comparison.
+* Footer: each attribution item stays on one line ("JMdict/EDRDG" no longer breaks mid-word); lines wrap only between items.
+* Checked そなた's "(also written as 汝)": JMdict entry 2869001 lists 汝 as a spelling of そなた, so the note stays.
+* Preview images re-rendered.
+
 ## 1.1.0 (2026-11-29)
 
 * **History notes are now optional.** The "every card needs a Wikipedia-sourced note" rule applies to history/culture notes, not plain vocabulary. Any note that *is* present must still have a source and verbatim evidence quotes that the build checks against the article. Era cards always have a note.
