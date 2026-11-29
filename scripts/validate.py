@@ -5,8 +5,10 @@ Checks
   * headword + reading exist as a valid pairing in the cited JMdict entry,
     and every selected sense applies to that headword/reading
   * era key terms also exist in JMdict
-  * source URL is a canonical English Wikipedia article (no redirect) that is
-    cached locally, and every evidence quote appears verbatim in its text
+  * history notes are optional (plain vocabulary cards have none), but any
+    note that IS present needs a source + evidence, and the source URL must be a
+    canonical English Wikipedia article (no redirect), cached locally, with every
+    evidence quote appearing verbatim in its text; era cards always need a note
   * notes are short (<= 2 sentences, <= 320 chars)
   * Tatoeba examples: IDs exist, text matches exactly, EN is linked to JP
   * original examples are explicitly marked; example contains the word
@@ -24,7 +26,7 @@ from collections import Counter
 
 from common import CATEGORIES, ERAS, jmdict, load_cards, norm, tatoeba, wiki_record
 
-REQUIRED = ["word", "reading", "jmdict", "senses", "category", "note", "evidence", "source", "example"]
+REQUIRED = ["word", "reading", "jmdict", "senses", "category", "example"]
 
 
 def sentence_count(s: str) -> int:
@@ -101,13 +103,18 @@ def validate(cards=None, verbose=True) -> list[str]:
 
         # --- notes & sources -----------------------------------------------
         note = c.get("note") or ""
-        if sentence_count(note) > 2 or len(note) > 320:
-            errs.append(f"{where}: history note must be 1-2 sentences and <= 320 chars ({len(note)} chars)")
         src = c.get("source") or ""
-        if not src.startswith("https://en.wikipedia.org/wiki/"):
-            errs.append(f"{where}: source must be an English Wikipedia article URL")
-        else:
-            check_evidence(errs, where, src, c.get("evidence"))
+        if c.get("category") == "eras" and not note:
+            errs.append(f"{where}: era cards need a history note")
+        if note:
+            if sentence_count(note) > 2 or len(note) > 320:
+                errs.append(f"{where}: history note must be 1-2 sentences and <= 320 chars ({len(note)} chars)")
+            if not src.startswith("https://en.wikipedia.org/wiki/"):
+                errs.append(f"{where}: a history note needs a source (English Wikipedia article URL)")
+            else:
+                check_evidence(errs, where, src, c.get("evidence"))
+        elif src or c.get("evidence"):
+            errs.append(f"{where}: source/evidence given but no history note")
         if c.get("anime"):
             a = c["anime"]
             if a.lower().startswith("in anime"):

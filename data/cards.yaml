@@ -2508,3 +2508,368 @@
     original: true
     jp: 関ヶ原の戦いは1600年に起きた。
     en: The Battle of Sekigahara took place in 1600.
+
+# ---------------------------------------------------------------------------
+# v1.1: vocabulary cards (JMdict meaning + example, no history note)
+# ---------------------------------------------------------------------------
+
+- word: 御意
+  reading: ぎょい
+  jmdict: 1270200
+  senses: [1, 2]
+  category: speech
+  example:
+    tatoeba: [1485427, 433468]
+    jp: 御意。
+    en: I understand.
+
+- word: 左様
+  reading: さよう
+  jmdict: 1789430
+  senses: [1, 2]
+  category: speech
+  example:
+    original: true
+    jp: 左様でございます。
+    en: That is so.
+
+- word: 承知
+  reading: しょうち
+  jmdict: 1349480
+  senses: [1, 2]
+  category: speech
+  example:
+    tatoeba: [146454, 268108]
+    jp: 承知しました。
+    en: All right.
+
+- word: 候
+  reading: そうろう
+  jmdict: 2395790
+  senses: [2, 3]
+  category: speech
+  example:
+    original: true
+    jp: 恐れながら申し上げ候。
+    en: With all respect, I humbly report.
+
+- word: 忝い
+  reading: かたじけない
+  jmdict: 1566760
+  senses: [1]
+  category: speech
+  example:
+    original: true
+    jp: お心遣い、かたじけない。
+    en: I am grateful for your kindness.
+
+- word: 天晴れ
+  reading: あっぱれ
+  jmdict: 1439550
+  senses: [1, 2]
+  category: speech
+  example:
+    tatoeba: [86055, 317656]
+    jp: 彼等が敵に向かうとはあっぱれであった。
+    en: It was heroic of them to oppose the enemy.
+
+- word: 何奴
+  reading: なにやつ
+  jmdict: 2854715
+  senses: [1]
+  category: speech
+  example:
+    original: true
+    jp: 何奴だ！名を名乗れ！
+    en: Who goes there? State your name!
+
+- word: 曲者
+  reading: くせもの
+  jmdict: 1239910
+  senses: [1, 5]
+  category: speech
+  example:
+    original: true
+    jp: 曲者だ！捕らえよ！
+    en: An intruder! Seize him!
+
+- word: 頼もう
+  reading: たのもう
+  jmdict: 2733840
+  senses: [1]
+  category: speech
+  example:
+    original: true
+    jp: 頼もう！道場の主はおられるか。
+    en: Excuse me! Is the master of this dojo here?
+
+- word: 無礼者
+  reading: ぶれいもの
+  jmdict: 1947440
+  senses: [1]
+  category: speech
+  example:
+    original: true
+    jp: 無礼者！下がれ！
+    en: How insolent! Stand back!
+
+- word: 貴殿
+  reading: きでん
+  jmdict: 1223580
+  senses: [1]
+  category: speech
+  example:
+    tatoeba: [183022, 20144]
+    jp: 貴殿には、いろいろ御指導いただきました。
+    en: You have been a great mentor to me.
+
+- word: 若様
+  reading: わかさま
+  jmdict: 1762680
+  senses: [1]
+  category: people
+  example:
+    original: true
+    jp: 若様、お待ちください。
+    en: Young master, please wait.
+
+- word: 弟子
+  reading: でし
+  jmdict: 1581960
+  senses: [1]
+  category: people
+  example:
+    tatoeba: [10714093, 2546777]
+    jp: トムの弟子でした。
+    en: I was Tom's apprentice.
+
+- word: 家臣
+  reading: かしん
+  jmdict: 1192080
+  senses: [1]
+  category: people
+  example:
+    original: true
+    jp: 家臣たちは主君に従った。
+    en: The retainers obeyed their lord.
+
+- word: 家来
+  reading: けらい
+  jmdict: 1192530
+  senses: [1]
+  category: people
+  example:
+    original: true
+    jp: 殿は家来を連れて城を出た。
+    en: The lord left the castle with his retainers.
+
+- word: 主君
+  reading: しゅくん
+  jmdict: 1325320
+  senses: [1]
+  category: people
+  example:
+    original: true
+    jp: 主君のために命をかける。
+    en: I will risk my life for my lord.
+
+- word: 剣豪
+  reading: けんごう
+  jmdict: 1256830
+  senses: [1]
+  category: people
+  example:
+    original: true
+    jp: 彼は天下一の剣豪だ。
+    en: He is the greatest swordsman in the land.
+
+- word: 用心棒
+  reading: ようじんぼう
+  jmdict: 1546340
+  senses: [1]
+  category: people
+  example:
+    original: true
+    jp: その浪人は商人の用心棒になった。
+    en: The ronin became the merchant's bodyguard.
+
+- word: 隠密
+  reading: おんみつ
+  jmdict: 1170890
+  senses: [1, 2]
+  category: people
+  example:
+    original: true
+    jp: 隠密が城に忍び込んだ。
+    en: A spy slipped into the castle.
+
+- word: 帝
+  reading: みかど
+  jmdict: 1435810
+  senses: [1]
+  category: people
+  example:
+    original: true
+    jp: 帝は都におられる。
+    en: The emperor is in the capital.
+
+- word: 天下
+  reading: てんか
+  jmdict: 1438470
+  senses: [1, 2, 4]
+  category: society
+  example:
+    tatoeba: [171901, 242574]
+    jp: 今日の試合は天下分け目の戦いだ。
+    en: Today's game will be a crucial battle; the result will be decisive.
+
+- word: 年貢
+  reading: ねんぐ
+  jmdict: 1468630
+  senses: [1]
+  category: society
+  example:
+    tatoeba: [202650, 6578870]
+    jp: ついに年貢の納め時が来たか。
+    en: At last the jig is up.
+
+- word: 領地
+  reading: りょうち
+  jmdict: 1554780
+  senses: [1]
+  category: society
+  example:
+    original: true
+    jp: 大名は広い領地を治めていた。
+    en: The daimyo ruled a large domain.
+
+- word: 討つ
+  reading: うつ
+  jmdict: 1478010
+  senses: [1]
+  category: combat
+  example:
+    tatoeba: [101261, 302435]
+    jp: 彼は迫害者を懲らしめて人民たちのあだを討つだろう。
+    en: He will avenge the people on their oppressor.
+
+- word: 斬る
+  reading: きる
+  jmdict: 1304400
+  senses: [1]
+  category: combat
+  example:
+    original: true
+    jp: 侍は一太刀で敵を斬った。
+    en: The samurai cut down his enemy with a single stroke.
+    form: 斬っ
+
+- word: 成敗
+  reading: せいばい
+  jmdict: 1375840
+  senses: [1, 2]
+  category: combat
+  example:
+    tatoeba: [175411, 62543]
+    jp: 喧嘩両成敗。
+    en: It takes two to make a quarrel.
+
+- word: 覚悟
+  reading: かくご
+  jmdict: 1206080
+  senses: [1, 2, 3]
+  category: combat
+  example:
+    tatoeba: [3455753, 2549303]
+    jp: 死ぬ覚悟はできている。
+    en: I'm ready to die.
+
+- word: 果たし合い
+  reading: はたしあい
+  jmdict: 1192840
+  senses: [1]
+  category: combat
+  example:
+    original: true
+    jp: 二人は河原で果たし合いをした。
+    en: The two of them fought a duel on the riverbank.
+
+- word: 抜刀
+  reading: ばっとう
+  jmdict: 1478290
+  senses: [1]
+  category: combat
+  example:
+    original: true
+    jp: 侍は静かに抜刀した。
+    en: The samurai quietly drew his sword.
+
+- word: 峰打ち
+  reading: みねうち
+  jmdict: 1604660
+  senses: [1]
+  category: combat
+  example:
+    original: true
+    jp: 安心しろ、峰打ちだ。
+    en: Relax, I hit you with the back of the blade.
+
+- word: 合戦
+  reading: かっせん
+  jmdict: 1285060
+  senses: [1]
+  category: combat
+  example:
+    original: true
+    jp: 川の近くで合戦が始まった。
+    en: A battle began near the river.
+
+- word: 霊
+  reading: れい
+  jmdict: 1557730
+  senses: [1]
+  category: supernatural
+  example:
+    original: true
+    jp: この家には霊がいるらしい。
+    en: They say there's a spirit in this house.
+
+- word: 魂
+  reading: たましい
+  jmdict: 1579170
+  senses: [1, 2]
+  category: supernatural
+  example:
+    tatoeba: [144604, 269959]
+    jp: 人の魂は不滅だ。
+    en: A person's soul is immortal.
+
+- word: 成仏
+  reading: じょうぶつ
+  jmdict: 1375850
+  senses: [1, 2]
+  category: supernatural
+  example:
+    original: true
+    jp: どうか安らかに成仏してください。
+    en: Please rest in peace.
+
+- word: 鬼門
+  reading: きもん
+  jmdict: 1668340
+  senses: [1, 2]
+  category: supernatural
+  example:
+    original: true
+    jp: 数学は私の鬼門だ。
+    en: Math is my weak point.
+
+- word: 呪術
+  reading: じゅじゅつ
+  jmdict: 1330140
+  senses: [1]
+  category: supernatural
+  example:
+    tatoeba: [148360, 266199]
+    jp: 呪術は未開社会においては重要な役割をもつ。
+    en: Magic plays an important part in primitive society.

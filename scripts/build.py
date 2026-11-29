@@ -19,7 +19,7 @@ from common import (CATEGORIES, ERAS, ROOT, esc, furigana, jmdict, load_cards,
                     meaning_html, meaning_plain, wiki_record)
 from validate import validate
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 DECK_NAME = "Jidai Japanese: Historical & Samurai Vocabulary"
 DECK_ID = 1912874230          # never change: keeps the deck identity for updates
 MODEL_ID = 1912874231         # never change: keeps the note type identity
@@ -60,6 +60,8 @@ def example_source_html(ex: dict) -> str:
 
 
 def history_html(card: dict, jd: dict) -> str:
+    if not card.get("note"):
+        return ""
     out = esc(card["note"])
     if card["category"] == "eras":
         out = f"<b>{esc(card['dates'])}.</b> " + out
@@ -71,6 +73,8 @@ def history_html(card: dict, jd: dict) -> str:
 
 
 def source_html(card: dict) -> str:
+    if not card.get("source"):
+        return "Dictionary: JMdict/EDRDG"
     rec = wiki_record(card["source"])
     title = rec["title"] if rec else card["source"]
     return (f'Source: <a href="{html.escape(card["source"])}">Wikipedia: {esc(title)}</a>'
@@ -101,6 +105,8 @@ def tags_for(card: dict) -> list[str]:
         tags.append("Jidai::Era::" + ERAS[e][1])
     if card.get("anime"):
         tags.append("Jidai::Has_anime_note")
+    if not card.get("note"):
+        tags.append("Jidai::Vocab_only")
     if "tatoeba" not in card["example"]:
         tags.append("Jidai::Original_example")
     return tags
@@ -138,7 +144,8 @@ def build_review(cards, jd) -> Path:
         f"* JMdict version: {jd['created']} (meanings below are copied verbatim from the listed JMdict senses)",
         "* **Evidence** = verbatim quote(s) from the Wikipedia article (at the cached revision) that support the note. "
         "`scripts/validate.py` checks each one against the article text.",
-        "* Example source `original` = written for this deck (no suitable Tatoeba sentence).", "",
+        "* Example source `original` = written for this deck (no suitable Tatoeba sentence).",
+        "* Vocabulary cards have no history note; they are tagged `Jidai::Vocab_only`.", "",
         "| Category | Cards |", "|---|---|",
     ]
     for k, (name, _) in CATEGORIES.items():
@@ -150,7 +157,7 @@ def build_review(cards, jd) -> Path:
         for c in [c for c in cards if c["category"] == k]:
             n += 1
             entry = jd["entries"][c["jmdict"]]
-            rec = wiki_record(c["source"])
+            rec = wiki_record(c["source"]) if c.get("source") else None
             ex = c["example"]
             exsrc = (f"Tatoeba #{ex['tatoeba'][0]} / #{ex['tatoeba'][1]}" if "tatoeba" in ex else "original")
             lines += [
@@ -163,10 +170,13 @@ def build_review(cards, jd) -> Path:
                 lines.append(f"* **Dates:** {c['dates']}")
                 lines.append("* **Key terms:** " + "; ".join(
                     f"{t['word']} ({t['reading']}, JMdict {t['jmdict']}) {t['gloss']}" for t in c["key_terms"]))
-            lines.append(f"* **History note:** {md(c['note'])}")
-            for q in c["evidence"]:
-                lines.append(f"  * Evidence: \"{md(q)}\"")
-            lines.append(f"* **Source:** [{rec['title']}]({c['source']}) (revision {rec['revid']})")
+            if c.get("note"):
+                lines.append(f"* **History note:** {md(c['note'])}")
+                for q in c["evidence"]:
+                    lines.append(f"  * Evidence: \"{md(q)}\"")
+                lines.append(f"* **Source:** [{rec['title']}]({c['source']}) (revision {rec['revid']})")
+            else:
+                lines.append("* **History note:** none (vocabulary card)")
             if c.get("anime"):
                 lines.append(f"* **In anime (usage):** {md(c['anime'])}")
                 if c.get("anime_source"):

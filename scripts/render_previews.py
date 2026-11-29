@@ -35,6 +35,7 @@ SHOTS = [
     ("back-light.png", "拙者", "back", False),
     ("back-dark.png", "鬼", "back", True),
     ("era-dark.png", "大正時代", "back", True),
+    ("vocab-light.png", "峰打ち", "back", False),
 ]
 
 
